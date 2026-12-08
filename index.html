@@ -80,6 +80,14 @@ h1{font-size:clamp(2rem,4.2vw,3.8rem);font-weight:700;letter-spacing:-.05em}
 .row .name{display:flex;min-width:0;flex-direction:column;gap:8px}
 .row .name small{color:var(--muted);font-size:12px}
 .edit{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,140px) 44px;gap:12px;align-items:center;padding:12px 0;border-top:1px solid rgba(255,255,255,.07)}
+.cost-edit{grid-template-columns:minmax(0,1.2fr) minmax(100px,.7fr) minmax(90px,.65fr) minmax(120px,.8fr) 44px;gap:10px}
+.cost-edit label{display:flex;min-width:0;flex-direction:column;gap:6px;color:var(--muted);font-size:12px;font-weight:500}
+.cost-total{display:flex;min-width:0;flex-direction:column;gap:6px;color:var(--ink);font-size:13px;font-weight:600}
+.cost-delete{min-width:44px;min-height:44px}
+.wizard-cost{display:grid;grid-column:span 1;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px;border:1px solid rgba(255,255,255,.07);border-radius:13px;background:rgba(8,12,9,.35)}
+.wizard-cost strong{grid-column:1/-1;color:var(--ink);font-size:13px}
+.wizard-cost .cost-total{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between}
+.wizard-cost label{display:flex;min-width:0;flex-direction:column;gap:6px;color:var(--muted);font-size:12px}
 .edit:first-child{border-top:0}
 .bar{height:6px;overflow:hidden;border-radius:99px;background:rgba(255,255,255,.09)}
 .bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--accent-strong),var(--accent));box-shadow:0 0 14px rgba(76,195,138,.3)}
@@ -137,13 +145,15 @@ input.amt{text-align:right;font-variant-numeric:tabular-nums}
 .activity-list::-webkit-scrollbar{width:5px}
 .activity-list::-webkit-scrollbar-thumb{border-radius:99px;background:var(--line)}
 @media (min-width:900px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.today-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.days{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media (max-width:899px){.cost-edit{grid-template-columns:repeat(2,minmax(0,1fr)) 44px;gap:8px}.cost-edit .cost-name{grid-column:1/3;grid-row:1}.cost-edit .cost-fixed{grid-column:1;grid-row:2}.cost-edit .cost-daily{grid-column:2;grid-row:2}.cost-edit .cost-total{grid-column:1/3;grid-row:3;flex-direction:row;align-items:center;justify-content:space-between}.cost-edit .cost-delete{grid-column:3;grid-row:1}}
 @media (max-width:760px){.wrap{gap:22px}.panel,.panel-cash #cashBody{grid-template-columns:minmax(0,1fr)}.panel-cash #cashBody>.card:last-child{grid-column:auto}.hero{align-items:flex-start}.card{padding:22px}.activity-grid{grid-template-columns:minmax(0,1fr);gap:22px}.activity-section+.activity-section{padding-top:22px;padding-left:0;border-top:1px solid rgba(255,255,255,.08);border-left:0}}
 @media (max-width:520px){
   .wrap{gap:18px;padding:18px max(14px,env(safe-area-inset-left,0px)) 36px max(14px,env(safe-area-inset-right,0px))}
   .hero{flex-direction:column;gap:18px;padding:8px 0 4px}
   .brand{align-items:flex-start;gap:14px}
   .brand-mark{width:48px;height:48px;border-radius:14px;font-size:15px}
-  .hero-side{width:100%;flex-direction:row;align-items:center;justify-content:space-between}
+  .hero-side{width:100%;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .pill{min-width:0;max-width:100%;white-space:normal}
   .hero-copy>p{font-size:13px}
   .tabs{gap:3px;padding:5px;border-radius:15px}
   .tabs button{min-height:48px;flex-direction:column;gap:1px;font-size:12px}
@@ -157,6 +167,12 @@ input.amt{text-align:right;font-variant-numeric:tabular-nums}
   .form .full{grid-column:auto}
   .row{grid-template-columns:minmax(0,1fr) minmax(88px,120px);gap:10px}
   .edit{grid-template-columns:minmax(0,1fr) minmax(78px,108px) 40px;gap:7px}
+  .cost-edit{grid-template-columns:repeat(2,minmax(0,1fr)) 44px;gap:8px}
+  .cost-edit .cost-name{grid-column:1/3;grid-row:1}
+  .cost-edit .cost-fixed{grid-column:1;grid-row:2}
+  .cost-edit .cost-daily{grid-column:2;grid-row:2}
+  .cost-edit .cost-total{grid-column:1/-1;grid-row:3;flex-direction:row;align-items:center;justify-content:space-between}
+  .cost-edit .cost-delete{grid-column:3;grid-row:1}
   .goal .g-top{grid-template-columns:minmax(0,1fr) minmax(78px,108px) 40px;gap:7px}
   .days{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
   .day{min-height:54px;font-size:9px}
@@ -362,7 +378,7 @@ const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&
 const monthNames=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const initialCategories=[['food','Food'],['transport','Transport'],['rent','Rent'],['utilities','Utilities'],['airtime','Airtime'],['other','Other']];
 const initialGoals=[['emergency','Emergency fund'],['health','Health cover'],['sacco','SACCO / investment']];
-const newPlan=(effectiveFrom=monthNow())=>({id:uid(),effectiveFrom,monthlyPay:0,monthlySavings:0,categories:initialCategories.map(([id,name])=>({id,name,budget:0}))});
+const newPlan=(effectiveFrom=monthNow())=>({id:uid(),effectiveFrom,monthlyPay:0,monthlySavings:0,categories:initialCategories.map(([id,name])=>({id,name,budget:0,dailyAmount:0}))});
 const blankState=()=>({schemaVersion:SCHEMA,ledger:[],goals:initialGoals.map(([id,name])=>({id,name,target:0})),plans:[newPlan()],history:[],settings:{onboarding:{step:0,complete:false,dismissed:false},rollover:{},noSpendDates:[],editedMonths:{},reviewedWeeks:[],lastCategory:'Food'},sync:{revision:null,pending:false,conflict:null}});
 let state=blankState(),localExists=false,localUnreadable=false,corruptCache='',lastRenderedBusiness=null,tab='cash',ui={mode:'day',date:today(),month:monthNow()},selectedCategory='',entryType='expense',editingId=null,undoAction=null,retryTimer=null,syncTimer=null,syncing=false,loadError='';
 
@@ -429,6 +445,10 @@ function validMoney(value,allowZero=true){
   return typeof value==='number'&&Number.isFinite(value)&&(allowZero?value>=0:value>0);
 }
 function lastDay(month){const [year,number]=month.split('-').map(Number);return ymd(new Date(year,number,0))}
+function daysInMonth(month){return Number(lastDay(month).slice(-2))}
+function categoryPlanCost(category,month){return amount(category.budget)+amount(category.dailyAmount)*daysInMonth(month)}
+function totalPlanCosts(plan,month){return plan?plan.categories.reduce((total,category)=>total+categoryPlanCost(category,month),0):0}
+function dailyPlanCosts(plan,month){return plan?plan.categories.reduce((total,category)=>total+amount(category.dailyAmount)*daysInMonth(month),0):0}
 function normalize(raw){
   if(!raw||typeof raw!=='object'||Array.isArray(raw))throw new Error('This backup is not a planner data object.');
   if(raw.schemaVersion===SCHEMA){
@@ -448,7 +468,7 @@ function normalize(raw){
       planIds.add(String(plan.id));
       const categoryIds=new Set();
       for(const category of plan.categories){
-        if(!category||!category.id||categoryIds.has(String(category.id))||typeof category.name!=='string'||!category.name.trim()||!validMoney(category.budget))throw new Error('A plan category in this planner data is invalid. The original copy has not been changed.');
+        if(!category||!category.id||categoryIds.has(String(category.id))||typeof category.name!=='string'||!category.name.trim()||!validMoney(category.budget)||(category.dailyAmount!==undefined&&!validMoney(category.dailyAmount)))throw new Error('A plan category in this planner data is invalid. The original copy has not been changed.');
         categoryIds.add(String(category.id));
       }
     }
@@ -702,7 +722,7 @@ function balanceAt(date){
 function unassignedCashAt(date){
   const plan=planFor(date.slice(0,7));
   if(!plan)return null;
-  const plannedCosts=plan.categories.reduce((total,item)=>total+amount(item.budget),0);
+  const plannedCosts=totalPlanCosts(plan,date.slice(0,7));
   const plannedSavings=amount(plan.monthlySavings);
   if(!(amount(plan.monthlyPay)||plannedCosts||plannedSavings))return null;
   return balanceAt(date)-plannedCosts-plannedSavings;
@@ -717,7 +737,7 @@ function remainingPlan(month,through=lastDay(month)){
   const plan=planFor(month);
   if(!plan||!plan.monthlyPay)return null;
   const carry=state.settings.rollover[month]?rolloverAmount(month):0;
-  const allocation=plan.categories.reduce((total,item)=>total+amount(item.budget),0)+amount(plan.monthlySavings);
+  const allocation=totalPlanCosts(plan,month)+amount(plan.monthlySavings);
   return plan.monthlyPay+carry-allocation-amountByType(monthTransactionsThrough(month,through),'expense');
 }
 function rolloverAmount(month){
@@ -810,7 +830,7 @@ function renderToday(){
   const dailyGuide=safeToSpend(date,todayExpenses,spendWindow&&spendWindow.spendEnd);
   const safeHeading=ui.mode==='month'?'Month-end daily allowance':date===today()?'Daily spending guide':'Daily spending guide · '+dateLabel(date,{day:'numeric',month:'short'});
   const received=incomeReceivedThrough(month,date);
-  const plannedCosts=plan?plan.categories.reduce((sum,item)=>sum+amount(item.budget),0):0;
+  const plannedCosts=totalPlanCosts(plan,month);
   const plannedSavings=amount(plan&&plan.monthlySavings);
   const hasPlan=Boolean(plan&&(amount(plan.monthlyPay)||plannedCosts||plannedSavings));
   const hasSpendingPlan=plannedCosts>0;
@@ -851,7 +871,7 @@ function renderToday(){
 function renderMonth(){
   const current=selection(),month=current.month,plan=planFor(month),cutoff=current.mode==='day'?current.date:lastDay(month),items=monthTransactionsThrough(month,cutoff);
   const income=incomeReceivedThrough(month,cutoff),expenses=amountByType(items,'expense'),savings=amountByType(items,'saving'),endBalance=balanceAt(cutoff);
-  const plannedCosts=plan?plan.categories.reduce((sum,item)=>sum+amount(item.budget),0):0;
+  const plannedCosts=totalPlanCosts(plan,month);
   const budgetLeft=plan&&plan.monthlyPay?remainingPlan(month,cutoff):null;
   const topCategory=plan&&plan.categories.map(category=>({name:category.name,spent:categorySpent(month,category,cutoff)})).sort((a,b)=>b.spent-a.spent)[0];
   let insight='Log transactions to reveal a useful pattern for this month.';
@@ -864,7 +884,7 @@ function renderMonth(){
      ${budgetLeft!==null?`<p class="${budgetLeft<0?'warnbox':'note'}">Planned spending remaining after logged expenses: ${fmt(Math.max(0,budgetLeft))}${budgetLeft<0?' · above plan by '+fmt(-budgetLeft):''}</p>`:'<p class="note">Add a dated plan in Setup to compare planned and actual spending.</p>'}
      <label class="rollover"><input id="rolloverToggle" type="checkbox" ${state.settings.rollover[month]?'checked':''}> Roll unspent money from the previous month into this plan (${fmt(rolloverAmount(month))})</label>
    </div>
-   <div class="card"><div class="card-title"><span class="eyebrow">Glanceable plan</span><h2>Spending by category</h2><p class="note">Actual spending compared with the plan effective in this month.</p></div>${plan&&plan.categories.length?`<div class="daily-bars">${plan.categories.map(category=>{const spent=categorySpent(month,category,cutoff),budget=amount(category.budget),pct=budget?Math.min(100,spent/budget*100):spent?100:0;return `<div class="daily-bar"><span>${esc(category.name)}</span><div class="meter" role="progressbar" aria-label="${esc(category.name)} plan used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}"><i style="width:${pct}%"></i></div><b>${fmt(spent)} / ${fmt(budget)}</b></div>`}).join('')}</div>`:'<p class="empty-state">No plan was recorded for this month.</p>'}</div>
+   <div class="card"><div class="card-title"><span class="eyebrow">Glanceable plan</span><h2>Spending by category</h2><p class="note">Actual spending compared with the plan effective in this month.</p></div>${plan&&plan.categories.length?`<div class="daily-bars">${plan.categories.map(category=>{const spent=categorySpent(month,category,cutoff),budget=categoryPlanCost(category,month),pct=budget?Math.min(100,spent/budget*100):spent?100:0;return `<div class="daily-bar"><span>${esc(category.name)}</span><div class="meter" role="progressbar" aria-label="${esc(category.name)} plan used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}"><i style="width:${pct}%"></i></div><b>${fmt(spent)} / ${fmt(budget)}</b></div>`}).join('')}</div>`:'<p class="empty-state">No plan was recorded for this month.</p>'}</div>
    <div class="card"><div class="card-title"><span class="eyebrow">Activity / ${items.length} entries</span><h2>Month ledger</h2></div>${transactionsMarkup([...items].sort((a,b)=>b.date.localeCompare(a.date)),'No entries logged this month.')}</div>
    <div class="card"><div class="card-title"><span class="eyebrow">Month rhythm</span><h2>End-of-month review</h2><p class="note">Actual pay ${fmt(income)} · planned costs ${fmt(plannedCosts)} · saved ${fmt(savings)} of ${fmt(plan?plan.monthlySavings:0)} planned.</p></div><p class="flow-note">${esc(insight)}</p><label class="rollover"><input id="weeklyToggle" type="checkbox" ${state.settings.weeklyCheckin===false?'':'checked'}> Show a short weekly check-in</label></div>`;
 }
@@ -886,18 +906,20 @@ function renderWizard(plan){
   const step=Math.min(2,Math.max(0,Number(onboarding.step)||0));
   const dots=`<div class="step-dots" aria-label="Step ${step+1} of 3">${[0,1,2].map(index=>`<span class="${index===step?'active':''}"></span>`).join('')}</div>`;
   if(step===0)return `<div class="card wide"><div class="card-head"><div class="card-title"><span class="eyebrow">Step 1 of 3 / Your income</span><h2>What usually comes in each month?</h2><p class="note">This is a plan, not a transaction. Log the actual pay when it arrives.</p></div>${dots}</div><form class="form wizard-form" data-wizard-step="0"><label>Monthly pay (KSh)<input id="wizardPay" type="number" min="0" inputmode="numeric" value="${plan.monthlyPay||''}" autofocus></label><button class="btn" type="submit">Next</button></form><button class="text-button" type="button" data-skip-wizard>Skip for now</button></div>`;
-  if(step===1)return `<div class="card wide"><div class="card-head"><div class="card-title"><span class="eyebrow">Step 2 of 3 / Fixed costs</span><h2>Give essentials a place</h2><p class="note">You can adjust these any time. They become a dated plan for ${esc(monthLabel(plan.effectiveFrom))}.</p></div>${dots}</div><form class="form wizard-form" data-wizard-step="1">${plan.categories.map(category=>`<label>${esc(category.name)} (KSh)<input id="wizard-budget-${esc(category.id)}" type="number" min="0" inputmode="numeric" data-wizard-budget="${esc(category.id)}" value="${category.budget||''}"></label>`).join('')}<button class="btn full" type="submit">Next</button></form><button class="text-button" type="button" data-skip-wizard>Skip for now</button></div>`;
+  if(step===1)return `<div class="card wide"><div class="card-head"><div class="card-title"><span class="eyebrow">Step 2 of 3 / Everyday and fixed costs</span><h2>Plan daily spending and monthly bills</h2><p class="note">Daily costs multiply by the calendar days in ${esc(monthLabel(selection().month))}. Put rent and other fixed bills in Fixed / month.</p></div>${dots}</div><form class="form wizard-form" data-wizard-step="1">${plan.categories.map(category=>`<div class="wizard-cost"><strong>${esc(category.name)}</strong><label>Fixed / month<input id="wizard-budget-${esc(category.id)}" type="number" min="0" inputmode="numeric" data-wizard-budget="${esc(category.id)}" value="${category.budget||''}"></label><label>Daily cost<input id="wizard-daily-${esc(category.id)}" type="number" min="0" inputmode="numeric" data-wizard-daily="${esc(category.id)}" value="${category.dailyAmount||''}"></label><span class="cost-total" id="wizard-cost-total-${esc(category.id)}"><span class="label">Monthly total</span><strong>${fmt(categoryPlanCost(category,selection().month))}</strong></span></div>`).join('')}<button class="btn full" type="submit">Next</button></form><button class="text-button" type="button" data-skip-wizard>Skip for now</button></div>`;
   return `<div class="card wide"><div class="card-head"><div class="card-title"><span class="eyebrow">Step 3 of 3 / Savings</span><h2>Choose a savings goal</h2><p class="note">Start small. You can change the goal and amount later.</p></div>${dots}</div><form class="form wizard-form" data-wizard-step="2"><label>Save each month (KSh)<input id="wizardSavings" type="number" min="0" inputmode="numeric" value="${plan.monthlySavings||''}"></label><label>First goal<input id="wizardGoalName" maxlength="60" value="${esc(state.goals[0]?.name||'Emergency fund')}"></label><label>Goal target (KSh)<input id="wizardGoalTarget" type="number" min="0" inputmode="numeric" value="${state.goals[0]?.target||''}"></label><button class="btn full" type="submit">Finish setup</button></form><button class="text-button" type="button" data-skip-wizard>Skip for now</button></div>`;
 }
 function monthLabel(month){return new Date(month+'-15T12:00:00').toLocaleDateString('en-KE',{month:'long',year:'numeric'})}
 function renderSetup(){
   const month=selection().month,plan=planFor(month)||state.plans[0]||newPlan(month),wizard=state.settings.onboarding;
   const conflict=state.sync.conflict;
+  const fixedCosts=plan.categories.reduce((total,category)=>total+amount(category.budget),0);
+  const dailyEquivalent=dailyPlanCosts(plan,month);
   const conflictCard=conflict?`<div class="card wide"><div class="card-title"><span class="eyebrow">Two versions are safely kept</span><h2>Choose which copy to continue with</h2><p class="note">${conflict.state?'Neither version has been discarded. The other copy is saved in history before your choice is synced.':'The cloud copy is no longer available. Keep this device’s version to recreate it; the current local plan and the conflict response are preserved.'}</p></div><div class="actions"><button class="btn" type="button" data-conflict-choice="local">Keep this device’s plan</button><button class="btn ghost" type="button" data-conflict-choice="remote" ${conflict.state?'':'disabled'}>Use the other device’s plan</button></div></div>`:'';
   const wizardCard=!wizard.complete&&!wizard.dismissed?renderWizard(plan):!wizard.complete?`<div class="card wide"><div class="card-title"><span class="eyebrow">Setup paused</span><h2>Continue your three steps when ready</h2><p class="note">Your plan and ledger remain usable. Resume anytime.</p></div><button class="btn ghost" type="button" data-resume-wizard>Resume setup</button></div>`:'';
   const planLabel=plan.effectiveFrom===month?'Plan effective from '+monthLabel(plan.effectiveFrom):plan.effectiveFrom<=month?'Using plan effective from '+monthLabel(plan.effectiveFrom):'No plan recorded for '+monthLabel(month);
-  const planCard=wizard.complete||wizard.dismissed?`<div class="card"><div class="card-head"><div class="card-title"><span class="eyebrow">${esc(planLabel)}</span><h2>Pay and savings target</h2><p class="note">Editing this month creates a dated version; earlier months remain unchanged. ${plan.effectiveFrom>month?'Values are seeded from a later plan because no earlier version was saved.':''}</p></div></div><div class="form"><label>Monthly pay plan (KSh)<input id="planPay" type="number" min="0" inputmode="numeric" value="${plan.monthlyPay||''}"></label><label>Monthly savings plan (KSh)<input id="planSavings" type="number" min="0" inputmode="numeric" value="${plan.monthlySavings||''}"></label></div><div class="flow-note">Planned costs ${fmt(plan.categories.reduce((sum,category)=>sum+amount(category.budget),0))} + planned savings ${fmt(plan.monthlySavings)} ${plan.monthlyPay?'of '+fmt(plan.monthlyPay)+' monthly pay':''}. Treat the remaining amount as flexible.</div></div>
-   <div class="card"><div class="card-head"><div class="card-title"><span class="eyebrow">Dated plan</span><h2>Monthly costs</h2><p class="note">A plan version applies from its effective month until the next version.</p></div></div><div id="planCategories">${plan.categories.map(category=>`<div class="edit"><input id="plan-name-${esc(category.id)}" type="text" maxlength="50" data-plan-name="${esc(category.id)}" value="${esc(category.name)}" aria-label="Category name"><input id="plan-budget-${esc(category.id)}" class="amt" type="number" min="0" inputmode="numeric" data-plan-budget="${esc(category.id)}" value="${category.budget||''}" aria-label="Planned amount for ${esc(category.name)}"><button class="x" type="button" data-delete-category="${esc(category.id)}" aria-label="Remove ${esc(category.name)} from this plan">×</button></div>`).join('')}</div><button class="btn ghost" type="button" data-add-category>＋ Add a cost</button><h3 class="label">Plan versions</h3><div class="history-list">${[...state.plans].sort((a,b)=>b.effectiveFrom.localeCompare(a.effectiveFrom)).map(version=>`<div class="history-item"><span>${esc(monthLabel(version.effectiveFrom))} · ${fmt(version.monthlyPay)} pay</span><span>${version.effectiveFrom===month?'Selected':'Effective from '+esc(version.effectiveFrom)}</span></div>`).join('')}</div></div>`:'';
+  const planCard=wizard.complete||wizard.dismissed?`<div class="card"><div class="card-head"><div class="card-title"><span class="eyebrow">${esc(planLabel)}</span><h2>Pay and savings target</h2><p class="note">Editing this month creates a dated version; earlier months remain unchanged. ${plan.effectiveFrom>month?'Values are seeded from a later plan because no earlier version was saved.':''}</p></div></div><div class="form"><label>Monthly pay plan (KSh)<input id="planPay" type="number" min="0" inputmode="numeric" value="${plan.monthlyPay||''}"></label><label>Monthly savings plan (KSh)<input id="planSavings" type="number" min="0" inputmode="numeric" value="${plan.monthlySavings||''}"></label></div><div class="flow-note">Daily costs: ${fmt(dailyEquivalent)} monthly equivalent + fixed monthly costs: ${fmt(fixedCosts)} = planned costs: ${fmt(totalPlanCosts(plan,month))}. Planned savings ${fmt(plan.monthlySavings)} ${plan.monthlyPay?'of '+fmt(plan.monthlyPay)+' monthly pay':''}.</div></div>
+   <div class="card"><div class="card-head"><div class="card-title"><span class="eyebrow">Dated plan</span><h2>Daily and fixed costs</h2><p class="note">Enter a daily rate for everyday costs; it is multiplied by ${daysInMonth(month)} calendar days in ${esc(monthLabel(month))}. Use Fixed / month for rent and other bills. A plan version applies from its effective month until the next version.</p></div></div><div id="planCategories">${plan.categories.map(category=>`<div class="edit cost-edit"><label class="cost-name">Category<input id="plan-name-${esc(category.id)}" type="text" maxlength="50" data-plan-name="${esc(category.id)}" value="${esc(category.name)}" aria-label="Category name"></label><label class="cost-fixed">Fixed / month<input id="plan-budget-${esc(category.id)}" type="number" min="0" inputmode="numeric" data-plan-budget="${esc(category.id)}" value="${category.budget||''}" aria-label="Fixed monthly cost for ${esc(category.name)}"></label><label class="cost-daily">Daily cost<input id="plan-daily-${esc(category.id)}" type="number" min="0" inputmode="numeric" data-plan-daily="${esc(category.id)}" value="${category.dailyAmount||''}" aria-label="Daily cost for ${esc(category.name)}"></label><span class="cost-total"><span class="label">Monthly total</span><strong>${fmt(categoryPlanCost(category,month))}</strong></span><button class="x cost-delete" type="button" data-delete-category="${esc(category.id)}" aria-label="Remove ${esc(category.name)} from this plan">×</button></div>`).join('')}</div><button class="btn ghost" type="button" data-add-category>＋ Add a cost</button><h3 class="label">Plan versions</h3><div class="history-list">${[...state.plans].sort((a,b)=>b.effectiveFrom.localeCompare(a.effectiveFrom)).map(version=>`<div class="history-item"><span>${esc(monthLabel(version.effectiveFrom))} · ${fmt(version.monthlyPay)} pay</span><span>${version.effectiveFrom===month?'Selected':'Effective from '+esc(version.effectiveFrom)}</span></div>`).join('')}</div></div>`:'';
   const history=state.history.filter(item=>item&&(item.data||item.kind==='changes')).reverse();
   const conflictAdvice=conflict?'<p class="note">Resolve the conflict above to resume syncing. Your offline edits are saved here.</p>':'';
   $('setupView').innerHTML=
@@ -1158,7 +1180,7 @@ function updatePlanField(field,value){
 }
 function updateCategoryField(id,field,value){
   const category=ensurePlan(selection().month).categories.find(item=>item.id===id);if(!category)return;
-  category[field]=field==='budget'?amount(value):value;
+  category[field]=field==='budget'||field==='dailyAmount'?amount(value):value;
   markEdited(selection().month);
   state.sync.pending=true;recordDailySnapshot();persistLocal();renderAll(true);scheduleSync();
 }
@@ -1168,8 +1190,14 @@ function renderPlanWizardField(event){
   if(target.id==='wizardPay')plan.monthlyPay=amount(target.value);
   else if(target.id==='wizardSavings')plan.monthlySavings=amount(target.value);
   else if(target.dataset.wizardBudget){const category=plan.categories.find(item=>item.id===target.dataset.wizardBudget);if(category)category.budget=amount(target.value)}
+  else if(target.dataset.wizardDaily){const category=plan.categories.find(item=>item.id===target.dataset.wizardDaily);if(category)category.dailyAmount=amount(target.value)}
   else if(target.id==='wizardGoalName'&&state.goals[0])state.goals[0].name=target.value;
   else if(target.id==='wizardGoalTarget'&&state.goals[0])state.goals[0].target=amount(target.value);
+  if(target.dataset.wizardBudget||target.dataset.wizardDaily){
+    const categoryId=target.dataset.wizardBudget||target.dataset.wizardDaily;
+    const category=plan.categories.find(item=>item.id===categoryId),total=$('wizard-cost-total-'+categoryId);
+    if(category&&total)total.querySelector('strong').textContent=fmt(categoryPlanCost(category,selection().month));
+  }
   markEdited(selection().month);
   state.sync.pending=true;recordDailySnapshot();persistLocal();scheduleSync();
 }
@@ -1177,7 +1205,10 @@ function saveWizardStep(event){
   event.preventDefault();
   const form=event.target,step=Number(form.dataset.wizardStep),plan=ensurePlan(selection().month);
   if(step===0)plan.monthlyPay=amount($('wizardPay').value);
-  if(step===1)form.querySelectorAll('[data-wizard-budget]').forEach(input=>{const category=plan.categories.find(item=>item.id===input.dataset.wizardBudget);if(category)category.budget=amount(input.value)});
+  if(step===1){
+    form.querySelectorAll('[data-wizard-budget]').forEach(input=>{const category=plan.categories.find(item=>item.id===input.dataset.wizardBudget);if(category)category.budget=amount(input.value)});
+    form.querySelectorAll('[data-wizard-daily]').forEach(input=>{const category=plan.categories.find(item=>item.id===input.dataset.wizardDaily);if(category)category.dailyAmount=amount(input.value)});
+  }
   if(step===2){
     plan.monthlySavings=amount($('wizardSavings').value);
     const name=$('wizardGoalName').value.trim(),target=amount($('wizardGoalTarget').value);
@@ -1196,7 +1227,7 @@ function skipWizard(){
 }
 function addCategory(){
   const plan=ensurePlan(selection().month);
-  plan.categories.push({id:uid(),name:'New cost',budget:0});
+  plan.categories.push({id:uid(),name:'New cost',budget:0,dailyAmount:0});
   markEdited(selection().month);
   mutate('Cost added to this plan');
 }
@@ -1316,6 +1347,7 @@ function bindEvents(){
     if(target.id==='planSavings'){updatePlanField('monthlySavings',target.value);return}
     if(target.dataset.planName){updateCategoryField(target.dataset.planName,'name',target.value);return}
     if(target.dataset.planBudget){updateCategoryField(target.dataset.planBudget,'budget',target.value);return}
+    if(target.dataset.planDaily){updateCategoryField(target.dataset.planDaily,'dailyAmount',target.value);return}
     if(target.dataset.goalName||target.dataset.goalTarget){
       const goal=state.goals.find(item=>item.id===(target.dataset.goalName||target.dataset.goalTarget));if(!goal)return;
       if(target.dataset.goalName)goal.name=target.value;

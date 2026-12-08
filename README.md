@@ -10,6 +10,7 @@ A responsive, offline-first personal budget planner for KSh. The complete app UI
 - The Today screen separates cash balance from planned spending remaining, and prompts to configure a plan before showing unassigned money.
 - Unassigned cash is derived from the current ledger balance less planned costs and savings, so new expenses and deposits update it immediately.
 - Plans have an effective month. Editing a closed month creates or updates that month's plan without changing later versions.
+- Setup accepts daily rates and fixed monthly costs. Daily rates are multiplied by the number of calendar days in the selected month; fixed costs such as rent are added once.
 - Quick add supports backdating, one-line entries such as `lunch 280`, editable transactions, and Undo after deletes.
 - Income entries can optionally set a start and end date for their spending window. While viewing that window, the daily allowance uses its end date, and the Today view estimates savings from the logged spending pace.
 - Past periods remain viewable offline. Daily snapshots, before-sync change records, JSON import/export, restore, and a private recovery key support recovery.
@@ -59,5 +60,6 @@ Changes save locally first and sync when connected. Conflicts preserve both copi
 - **Stage 4 — setup and rhythm:** Complete, pause, and resume the three setup steps; confirm completion returns to Today. Log payday and check received/unassigned amounts, month-end summary, and rollover.
 - **Stage 5 — Kenya and polish:** Paste both an outgoing and incoming M-Pesa message; verify the prefill and category/date before saving. Check tab arrow-key navigation, visible focus, and 44px controls at narrow mobile and wide desktop sizes.
 - **Today and mobile polish:** With KSh 6,000 remaining after KSh 300 spent today and 24 days remaining, verify KSh 263 allowance and KSh 37 over. Confirm an empty plan shows Setup instead of unassigned income, runway is unavailable before five distinct spending days, and no horizontal overflow at 360px.
+- **Daily and fixed costs:** Set a daily Food amount and a fixed monthly Rent amount in Setup. Confirm monthly equivalents use the selected month's calendar days and agree in Today, Month, and Setup; check February and a 31-day month.
 
 Use an isolated browser profile and a mocked `/api/state` for acceptance tests; do not write synthetic test data to the real Neon plan.
