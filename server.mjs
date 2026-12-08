@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import stateApi from "./api/state.mjs";
 
 const pagePath = new URL("./index.html", import.meta.url);
-const maxBodyBytes = 1024 * 1024;
+const maxBodyBytes = 4 * 1024 * 1024;
 
 function respond(response, status, body, contentType = "application/json; charset=utf-8") {
   response.writeHead(status, {
@@ -30,7 +30,7 @@ function readBody(request) {
     });
     request.on("end", () => {
       if (tooLarge) {
-        reject(new RangeError("Request body exceeds the 1 MB limit."));
+        reject(new RangeError("Request body exceeds the 4 MB limit."));
       } else {
         resolve(Buffer.concat(chunks).toString("utf8"));
       }

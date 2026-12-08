@@ -61,7 +61,6 @@ h1{font-size:clamp(2rem,4.2vw,3.8rem);font-weight:700;letter-spacing:-.05em}
 .card.wide{grid-column:1/-1}
 .card-title{display:grid;min-width:0;gap:7px}
 .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
-.card-title{display:grid;gap:7px}
 .card-title h2,.card>h2{font-size:clamp(1.15rem,2vw,1.45rem);letter-spacing:-.025em}
 .card-title .eyebrow{font-size:10px;letter-spacing:.13em}
 .card-title .note{max-width:680px}
@@ -168,10 +167,77 @@ input.amt{text-align:right;font-variant-numeric:tabular-nums}
 }
 @media (max-width:360px){.wrap{padding-right:12px;padding-left:12px}.brand{gap:10px}.brand-mark{width:42px;height:42px}.eyebrow{font-size:9px;letter-spacing:.11em}.stats{gap:6px}.stat{padding:11px}.row{grid-template-columns:minmax(0,1fr) 82px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.period-control{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px}
+.form-label{display:grid;gap:8px;color:var(--muted);font-size:13px;font-weight:500}
+.text-button{padding:7px 10px;border:0;border-radius:8px;background:transparent;color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.text-button:hover{background:var(--accent-soft)}
+.period-nav{display:flex;align-items:center;gap:8px;min-width:0}
+.period-nav input{width:auto;min-width:160px}
+.period-label{display:grid;gap:2px;min-width:0}
+.period-label strong{font:600 16px var(--display)}
+.period-label span{color:var(--muted);font-size:12px}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.quick-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.quick-actions .btn{min-height:54px}
+.transactions{display:grid;gap:10px}
+.transaction{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:13px;border:1px solid rgba(255,255,255,.07);border-radius:13px;background:rgba(8,12,9,.35)}
+.transaction-main{display:grid;gap:4px;min-width:0}
+.transaction-main strong{font-size:14px}
+.transaction-main span{color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.transaction-actions{display:flex;gap:6px}
+.transaction-actions button,.chip,.type-choice,.text-button{min-width:44px;min-height:44px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip,.type-choice{padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.025);color:var(--muted);font-size:12px}
+.chip[aria-pressed=true],.type-choice[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.meter{height:9px;overflow:hidden;border-radius:99px;background:rgba(255,255,255,.09)}
+.meter i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--accent-strong),var(--accent))}
+.past-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;border:1px solid rgba(240,143,87,.2);border-radius:13px;background:var(--warn-soft);color:#ffc19e}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.history-list{display:grid;gap:8px;max-height:380px;overflow:auto}
+.history-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid rgba(255,255,255,.07);border-radius:12px}
+.toast{position:fixed;z-index:20;right:20px;bottom:20px;display:flex;align-items:center;gap:14px;max-width:min(560px,calc(100vw - 32px));padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:#1c2620;box-shadow:0 12px 42px rgba(0,0,0,.4)}
+.toast[hidden]{display:none}
+.toast button{min-height:44px;padding:8px 12px;border:1px solid rgba(76,195,138,.35);border-radius:9px;background:var(--accent-soft);color:var(--accent)}
+dialog{width:min(640px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;padding:0;border:1px solid rgba(76,195,138,.28);border-radius:20px;background:var(--surface);color:var(--ink);box-shadow:0 28px 90px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(5px)}
+.dialog-inner{display:grid;gap:20px;padding:clamp(20px,4vw,30px)}
+.dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.dialog-head h2{font-size:1.35rem}
+.textarea{width:100%;min-height:100px;padding:12px;border:1px solid rgba(155,169,158,.2);border-radius:11px;background:rgba(8,12,9,.72);color:var(--ink);font:inherit}
+.validation{min-height:1.5em;color:#ffc19e;font-size:12px}
+.close-button{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--muted);font-size:20px}
+.form-error{color:#ffc19e;font-size:12px}
+.focus-trap{position:fixed;inset:auto}
+.daily-bars{display:grid;gap:12px}
+.daily-bar{display:grid;grid-template-columns:minmax(70px,100px) minmax(0,1fr) minmax(82px,auto);align-items:center;gap:10px}
+.daily-bar span{font-size:12px;color:var(--muted)}
+.daily-bar b{font-size:12px;text-align:right}
+.empty-state{padding:18px;border:1px dashed var(--line);border-radius:13px;color:var(--muted)}
+.rollover{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}
+.rollover input{width:20px;min-height:20px;accent-color:var(--accent)}
+.flow-note{padding:12px 14px;border:1px solid rgba(76,195,138,.16);border-radius:12px;background:var(--accent-soft);color:#b7ebcb}
+.step-dots{display:flex;gap:8px}
+.step-dots span{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.step-dots span.active{background:var(--accent);box-shadow:0 0 12px rgba(76,195,138,.5)}
+@media (max-width:600px){.period-control{align-items:flex-start;flex-direction:column}.period-nav{width:100%;justify-content:space-between}.period-nav input{min-width:0;flex:1}.split{grid-template-columns:minmax(0,1fr)}.quick-actions .btn{white-space:normal}.daily-bar{grid-template-columns:70px minmax(0,1fr) 78px}}
+@media (max-width:360px){.period-nav{gap:5px}.period-nav .iconbtn{width:40px;height:40px}.period-nav input{min-width:0;font-size:13px}}
+@media (max-width:760px){.wrap{padding-bottom:calc(36px + env(safe-area-inset-bottom,0px))}}
+@media (max-width:520px){.past-banner{align-items:flex-start;flex-direction:column}.transaction{padding:11px}.transaction-actions{gap:3px}}
+.eyebrow,.label,.tab-index,.hero-side small,.day,.day small,.cache-meta span,.note,.row .name small,.activity-heading p,.transaction-main span{font-size:max(12px,1em)}
+.day{font-size:12px}.day small{font-size:12px}.tab-index{font-size:12px}.eyebrow{letter-spacing:.1em}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.x{min-width:44px;min-height:44px}
+.text-button{min-height:44px}
+.type-choice{min-height:44px}
+.rollover{min-height:44px}
+.history-diff{margin-top:8px;color:var(--muted)}
+.history-diff summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--accent)}
+.history-diff ul{display:grid;gap:6px;margin:0;padding:0 0 0 18px;font-size:12px;overflow-wrap:anywhere}
+.history-diff code{color:var(--ink)}
+@media (max-width:360px){.period-nav .iconbtn{width:44px;height:44px}}
 </style>
 </head>
 <body>
-
 <div class="wrap">
   <header class="hero">
     <div class="brand">
@@ -188,491 +254,1038 @@ input.amt{text-align:right;font-variant-numeric:tabular-nums}
     </div>
   </header>
   <nav class="tabs" role="tablist" aria-label="Money plan sections">
-    <button role="tab" id="tab-cash" data-tab="cash"><span class="tab-index">01</span><span>Cash now</span></button>
-    <button role="tab" id="tab-month" data-tab="month"><span class="tab-index">02</span><span>Month</span></button>
-    <button role="tab" id="tab-goals" data-tab="goals"><span class="tab-index">03</span><span>Goals</span></button>
-    <button role="tab" id="tab-setup" data-tab="setup"><span class="tab-index">04</span><span>Setup</span></button>
+    <button role="tab" id="tab-cash" aria-controls="p-cash" aria-selected="true" tabindex="0" data-tab="cash"><span class="tab-index">01</span><span>Today</span></button>
+    <button role="tab" id="tab-month" aria-controls="p-month" aria-selected="false" tabindex="-1" data-tab="month"><span class="tab-index">02</span><span>Month</span></button>
+    <button role="tab" id="tab-goals" aria-controls="p-goals" aria-selected="false" tabindex="-1" data-tab="goals"><span class="tab-index">03</span><span>Goals</span></button>
+    <button role="tab" id="tab-setup" aria-controls="p-setup" aria-selected="false" tabindex="-1" data-tab="setup"><span class="tab-index">04</span><span>Setup</span></button>
   </nav>
-
-  <!-- MONTH -->
-  <section class="panel" id="p-month" role="tabpanel" hidden>
-    <div class="card">
-      <div class="card-head">
-        <div class="card-title"><span class="eyebrow">Month overview / 02</span><h2>Plan and progress</h2></div>
-      </div>
-      <div class="monthnav">
-        <button class="iconbtn" id="prevM" aria-label="Previous month">‹</button>
-        <h2 id="mTitle"></h2>
-        <button class="iconbtn" id="nextM" aria-label="Next month">›</button>
-      </div>
-      <div class="stats" id="mStats"></div>
-      <label class="form" style="grid-template-columns:1fr 150px;align-items:center">
-        <span style="font-size:14px;color:var(--ink)">Pay received this month</span>
-        <input class="amt" id="mIncome" type="number" inputmode="numeric" min="0" placeholder="0">
-      </label>
+  <section class="card period-control" aria-label="Global date and period">
+    <div class="period-nav">
+      <button class="iconbtn" type="button" id="periodPrev" aria-label="Previous period">‹</button>
+      <label class="period-label"><strong id="periodHeading">Today</strong><span id="periodHint">All views use this date</span></label>
+      <input id="periodDate" type="date" aria-label="Choose a date">
+      <input id="periodMonth" type="month" aria-label="Choose a month" hidden>
+      <button class="iconbtn" type="button" id="periodNext" aria-label="Next period">›</button>
     </div>
-    <div class="card">
-      <div class="card-head"><div class="card-title"><span class="eyebrow">Spending / tracked</span><h2>What I spent</h2></div><span class="note">Plans are set in Setup</span></div>
-      <div class="rows" id="mRows"></div>
+    <div class="actions">
+      <button class="btn ghost" type="button" id="periodMode">View month</button>
+      <button class="btn ghost" type="button" id="goToday">Today</button>
     </div>
   </section>
-
-  <!-- GOALS -->
-  <section class="panel" id="p-goals" role="tabpanel" hidden>
-    <div class="card">
-      <div class="card-title"><span class="eyebrow">Savings snapshot / 03</span><h2>Progress at a glance</h2></div>
-      <div class="stats" id="gStats"></div>
-    </div>
-    <div class="card">
-      <div class="card-title"><span class="eyebrow">Make progress</span><h2>Add savings</h2></div>
-      <form class="form" id="depForm">
-        <label>Amount (KSh)<input class="amt" id="depAmt" type="number" inputmode="numeric" min="1" required></label>
-        <label>Date<input id="depDate" type="date" required></label>
-        <label class="full">Goal<select id="depGoal" required></select></label>
-        <button class="btn full" type="submit">Add savings</button>
-      </form>
-    </div>
-    <div class="card">
-      <h2>Goals</h2>
-      <div id="gList"></div>
-      <form class="form" id="goalForm" style="grid-template-columns:minmax(0,1fr) 120px auto">
-        <label>New goal<input id="goalName" type="text" maxlength="40" required></label>
-        <label>Target (KSh)<input class="amt" id="goalTarget" type="number" inputmode="numeric" min="0"></label>
-        <button class="btn" type="submit">Add</button>
-      </form>
-    </div>
-    <div class="card">
-      <h2>Savings history</h2>
-      <ul class="log" id="depLog"></ul>
-    </div>
-  </section>
-
-  <!-- CASH -->
-  <section class="panel panel-cash" id="p-cash" role="tabpanel">
-    <div class="card">
-      <div class="card-head">
-        <div class="card-title"><span class="eyebrow">Daily cash flow / 01</span><h2>Make your money last</h2><p class="note">Enter your opening cash and tracking dates. Record expenses and unexpected income separately as they happen.</p></div>
-      </div>
-      <form class="form" id="cashSet">
-        <label>Opening cash (KSh)<input class="amt" id="cStart" type="number" inputmode="numeric" min="0" placeholder="0"></label>
-        <label>Daily spending limit (KSh)<input class="amt" id="cDaily" type="number" inputmode="numeric" min="0" placeholder="0"></label>
-        <label>From<input id="cFrom" type="date"></label>
-        <label>Until<input id="cTo" type="date"></label>
-      </form>
-    </div>
-    <div id="cashBody" class="panel"></div>
-  </section>
-
-  <!-- SETUP -->
-  <section class="panel" id="p-setup" role="tabpanel" hidden>
-    <div class="card">
-      <div class="card-title"><span class="eyebrow">Your baseline / 04</span><h2>Pay and savings</h2></div>
-      <div class="form">
-        <label>Monthly pay (KSh)<input class="amt" id="sIncome" type="number" inputmode="numeric" min="0" placeholder="0"></label>
-        <label>Save every month (KSh)<input class="amt" id="sSave" type="number" inputmode="numeric" min="0" placeholder="0"></label>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-head"><div class="card-title"><span class="eyebrow">Build your plan</span><h2>Monthly costs</h2></div><span class="note">Planned amount each month</span></div>
-      <div id="sCats"></div>
-      <button class="btn ghost" id="addCat" type="button">+ Add a cost</button>
-      <div id="sCheck"></div>
-    </div>
-    <div class="card wide">
-      <div class="cache-top">
-        <div class="card-title"><span class="eyebrow">Device storage</span><h2>Cache and sync</h2><p class="note">A small local copy makes the planner load quickly. Your saved Neon data is separate.</p></div>
-        <div class="cache-meta"><strong id="cacheState">Checking storage</strong><span id="cacheSize">Checking local copy…</span></div>
-      </div>
-      <div class="cache-bottom">
-        <p class="note">Clear this browser's cached copy without deleting your Neon plan or device access key.</p>
-        <button class="btn ghost" id="clearCache" type="button">Clear local cache</button>
-      </div>
-      <p class="note cache-note">Clearing requires a Neon connection so unsynced changes are saved first. The plan is reloaded from Neon the next time this page opens.</p>
-    </div>
-  </section>
+  <div class="past-banner" id="pastBanner" hidden><span id="pastLabel"></span><button class="btn ghost" type="button" id="returnToday">Back to today</button></div>
+  <div id="appError" class="warnbox" role="alert" hidden></div>
+  <section id="p-cash" class="panel panel-cash" role="tabpanel" aria-labelledby="tab-cash"><div id="todayView"></div></section>
+  <section id="p-month" class="panel" role="tabpanel" aria-labelledby="tab-month" hidden><div id="monthView"></div></section>
+  <section id="p-goals" class="panel" role="tabpanel" aria-labelledby="tab-goals" hidden><div id="goalsView"></div></section>
+  <section id="p-setup" class="panel" role="tabpanel" aria-labelledby="tab-setup" hidden><div id="setupView"></div></section>
 </div>
-
+<div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toastMessage"></span><button id="undoButton" type="button" hidden>Undo</button></div>
+<dialog id="entryDialog" aria-labelledby="entryTitle">
+  <form class="dialog-inner" id="entryForm" novalidate>
+    <div class="dialog-head"><div class="card-title"><span class="eyebrow" id="entryEyebrow">Quick add</span><h2 id="entryTitle">Add expense</h2><p class="note">Save once. It updates Today, Month, cash, and goals together.</p></div><button class="close-button" id="closeEntry" type="button" aria-label="Close quick add">×</button></div>
+    <div class="chips" id="entryTypes" role="group" aria-label="Transaction type"></div>
+    <label class="form-label">Amount or quick entry<input id="entryAmount" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 280 or lunch 280" aria-describedby="entryError" required></label>
+    <div id="categoryArea"><span class="label">Category</span><div class="chips" id="categoryChips"></div></div>
+    <label class="form-label">Date<input id="entryDate" type="date" required></label>
+    <label class="form-label" id="goalArea" hidden>Saving goal<select id="entryGoal"></select></label>
+    <label class="form-label">Note (optional)<input id="entryNote" type="text" maxlength="120" placeholder="Short description"></label>
+    <label class="form-label" id="paydayArea" hidden><span><input id="entryPayday" type="checkbox"> This is monthly pay</span></label>
+    <div class="form-error" id="entryError" role="alert"></div>
+    <button class="btn" id="saveEntry" type="submit">Add expense</button>
+    <div class="card-title"><label class="label" for="mpesaPaste">Paste an M-Pesa message (optional)</label><textarea class="textarea" id="mpesaPaste" placeholder="Paste the message to prefill amount, date and counterparty"></textarea><div class="actions"><button class="btn ghost" id="parseMpesa" type="button">Read message</button><span class="note" id="mpesaResult" aria-live="polite"></span></div></div>
+  </form>
+</dialog>
 <script>
 (function(){
-const KEY='money-plan-v1';
-const blankState=()=>({
-  v:2, income:0, savePlan:0,
-  cats:['Rent','WiFi','Water','Fare','Food','Electricity & airtime'].map((n,i)=>({id:'c'+i,name:n,plan:0})),
-  goals:['Emergency fund','Health cover','BnB / SACCO fund','Land & apartment'].map((n,i)=>({id:'g'+i,name:n,target:0})),
-  deposits:[], months:{},
-  cash:{start:0,daily:0,from:'',to:'',log:[],incomeLog:[]}
-});
+'use strict';
+const KEY='money-plan-v1',UI_KEY=KEY+'-ui',SCHEMA=3;
 const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=n=>'KSh '+Math.round(Number(n)||0).toLocaleString('en-KE');
-const num=v=>{const n=Number(v);return isFinite(n)&&n>0?n:0};
-const pad=n=>String(n).padStart(2,'0');
-const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const clone=value=>JSON.parse(JSON.stringify(value));
+const pad=value=>String(value).padStart(2,'0');
+const ymd=date=>date.getFullYear()+'-'+pad(date.getMonth()+1)+'-'+pad(date.getDate());
 const today=()=>ymd(new Date());
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const monthNow=()=>today().slice(0,7);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const amount=value=>{const parsed=Number(value);return Number.isFinite(parsed)&&parsed>0?Math.round(parsed):0};
+const fmt=value=>'KSh '+Math.round(Number(value)||0).toLocaleString('en-KE');
+const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const monthNames=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const initialCategories=[['food','Food'],['transport','Transport'],['rent','Rent'],['utilities','Utilities'],['airtime','Airtime'],['other','Other']];
+const initialGoals=[['emergency','Emergency fund'],['health','Health cover'],['sacco','SACCO / investment']];
+const newPlan=(effectiveFrom=monthNow())=>({id:uid(),effectiveFrom,monthlyPay:0,monthlySavings:0,categories:initialCategories.map(([id,name])=>({id,name,budget:0}))});
+const blankState=()=>({schemaVersion:SCHEMA,ledger:[],goals:initialGoals.map(([id,name])=>({id,name,target:0})),plans:[newPlan()],history:[],settings:{onboarding:{step:0,complete:false,dismissed:false},rollover:{},noSpendDates:[],editedMonths:{},reviewedWeeks:[],lastCategory:'Food'},sync:{revision:null,pending:false,conflict:null}});
+let state=blankState(),localExists=false,localUnreadable=false,corruptCache='',lastRenderedBusiness=null,tab='cash',ui={mode:'day',date:today(),month:monthNow()},selectedCategory='',entryType='expense',editingId=null,undoAction=null,retryTimer=null,syncTimer=null,syncing=false,loadError='';
 
-function merge(s){
-  const out=blankState();
-  if(!s||typeof s!=='object')return out;
-  // Keep everything the person logged. Plans from the first version were pre-filled, so they start blank.
-  if(Array.isArray(s.deposits))out.deposits=s.deposits;
-  if(Array.isArray(s.cash&&s.cash.log))out.cash.log=s.cash.log;
-  if(Array.isArray(s.cash&&s.cash.incomeLog))out.cash.incomeLog=s.cash.incomeLog;
-  if(s.months&&typeof s.months==='object'){
-    out.months=s.months;
-    if(s.v!==2)for(const k in out.months)delete out.months[k].income;
+function hash(text){
+  let value=2166136261;
+  for(let i=0;i<text.length;i++){value^=text.charCodeAt(i);value=Math.imul(value,16777619)}
+  return (value>>>0).toString(16).padStart(8,'0');
+}
+function businessState(source){
+  const copy=clone(source);
+  delete copy.history;delete copy.sync;
+  return copy;
+}
+function snapshot(reason,data=businessState(state)){
+  if(!Array.isArray(state.history))state.history=[];
+  const fingerprint=hash(JSON.stringify(data));
+  const last=state.history[state.history.length-1];
+  if(last&&last.fingerprint===fingerprint)return;
+  state.history.push({id:uid(),createdAt:new Date().toISOString(),reason,fingerprint,kind:'snapshot',data:clone(data)});
+}
+function freshMigrationSnapshot(raw){
+  return {id:uid(),createdAt:new Date().toISOString(),reason:'Original data before migration',fingerprint:hash(JSON.stringify(raw)),kind:'snapshot',data:clone(raw)};
+}
+function diffValues(before,after,path='',changes=[]){
+  if(JSON.stringify(before)===JSON.stringify(after))return changes;
+  const isObject=value=>value&&typeof value==='object'&&!Array.isArray(value);
+  if(Array.isArray(before)&&Array.isArray(after)&&[...before,...after].every(item=>item&&typeof item==='object'&&item.id)){
+    const left=new Map(before.map(item=>[String(item.id),item])),right=new Map(after.map(item=>[String(item.id),item]));
+    for(const id of new Set([...left.keys(),...right.keys()]))if(JSON.stringify(left.get(id))!==JSON.stringify(right.get(id))){
+      changes.push({path:path+'['+id+']',beforeExists:left.has(id),afterExists:right.has(id),before:left.has(id)?clone(left.get(id)):null,after:right.has(id)?clone(right.get(id)):null});
+    }
+    return changes;
   }
-  if(Array.isArray(s.cats))out.cats=s.cats.map(c=>({id:c.id,name:c.name,plan:s.v===2?num(c.plan):0}));
-  if(Array.isArray(s.goals))out.goals=s.goals.map(g=>({id:g.id,name:g.name,target:s.v===2?num(g.target):0}));
-  if(s.v===2){
-    out.income=num(s.income);out.savePlan=num(s.savePlan);
-    if(s.cash)Object.assign(out.cash,{start:num(s.cash.start),daily:num(s.cash.daily),from:s.cash.from||'',to:s.cash.to||''});
+  if(isObject(before)&&isObject(after)){
+    for(const key of new Set([...Object.keys(before),...Object.keys(after)])){
+      if(JSON.stringify(before[key])!==JSON.stringify(after[key])){
+        if(isObject(before[key])&&isObject(after[key]))diffValues(before[key],after[key],path?path+'.'+key:key,changes);
+        else changes.push({path:path?path+'.'+key:key,beforeExists:Object.prototype.hasOwnProperty.call(before,key),afterExists:Object.prototype.hasOwnProperty.call(after,key),before:before[key]===undefined?null:clone(before[key]),after:after[key]===undefined?null:clone(after[key])});
+      }
+    }
+    return changes;
   }
-  return out;
+  changes.push({path,beforeExists:before!==undefined,afterExists:after!==undefined,before:before===undefined?null:clone(before),after:after===undefined?null:clone(after)});
+  return changes;
 }
-let state=blankState();
-
-/* ---------- storage: Neon when available, this device otherwise ---------- */
-let ref=false,timer=null,cloudWrite=Promise.resolve();
-function updateCacheInfo(){
-  const stateLabel=$('cacheState'),sizeLabel=$('cacheSize');
-  if(!stateLabel||!sizeLabel)return;
-  stateLabel.textContent=ref?'Connected to Neon':'Device cache';
-  try{
-    const cached=localStorage.getItem(KEY);
-    sizeLabel.textContent=cached?(new Blob([cached]).size/1024).toFixed(1)+' KB cached locally':'No cached plan — Neon copy is retained';
-  }catch(e){sizeLabel.textContent='Browser cache unavailable'}
+function appendSyncChanges(current){
+  const previous=state.sync.lastSyncedData;
+  if(!previous)return;
+  const changes=diffValues(previous,current);
+  if(!changes.length)return;
+  const fingerprint=hash(JSON.stringify(current));
+  if(state.history.some(item=>item.kind==='changes'&&item.fingerprint===fingerprint))return;
+  state.history.push({id:uid(),createdAt:new Date().toISOString(),reason:'Before sync',kind:'changes',fingerprint,changes});
 }
-function setStatus(cloud,message){
-  const el=$('status');el.textContent=message||(cloud?'Saved to Neon':'Saved on this device');
-  el.classList.toggle('local',!cloud);updateCacheInfo();
+function validDate(value){
+  if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;
+  const parsed=new Date(value+'T12:00:00');
+  return Number.isFinite(parsed.getTime())&&ymd(parsed)===value;
 }
+function validMonth(value){
+  return typeof value==='string'&&/^\d{4}-(0[1-9]|1[0-2])$/.test(value);
+}
+function validMoney(value,allowZero=true){
+  return typeof value==='number'&&Number.isFinite(value)&&(allowZero?value>=0:value>0);
+}
+function lastDay(month){const [year,number]=month.split('-').map(Number);return ymd(new Date(year,number,0))}
+function normalize(raw){
+  if(!raw||typeof raw!=='object'||Array.isArray(raw))throw new Error('This backup is not a planner data object.');
+  if(raw.schemaVersion===SCHEMA){
+    if(!Array.isArray(raw.ledger)||!Array.isArray(raw.goals)||!Array.isArray(raw.plans)||!Array.isArray(raw.history))throw new Error('This planner data is incomplete. Your original copy has not been changed.');
+    const result=clone(raw);
+    const ledgerIds=new Set();
+    for(const entry of result.ledger){
+      if(!entry||typeof entry!=='object'||!entry.id||ledgerIds.has(String(entry.id))||!['expense','income','saving'].includes(entry.type)||!validMoney(entry.amount,false)||!validDate(entry.date)||typeof entry.category!=='string')throw new Error('A transaction in this planner data is invalid or duplicated. The original copy has not been changed.');
+      ledgerIds.add(String(entry.id));
+    }
+    const planMonths=new Set(),planIds=new Set();
+    for(const plan of result.plans){
+      if(!plan||typeof plan!=='object'||!plan.id||planIds.has(String(plan.id))||!validMoney(plan.monthlyPay)||!validMoney(plan.monthlySavings)||!validMonth(plan.effectiveFrom)||planMonths.has(plan.effectiveFrom)||!Array.isArray(plan.categories))throw new Error('A dated plan in this planner data is invalid. The original copy has not been changed.');
+      planMonths.add(plan.effectiveFrom);
+      planIds.add(String(plan.id));
+      const categoryIds=new Set();
+      for(const category of plan.categories){
+        if(!category||!category.id||categoryIds.has(String(category.id))||typeof category.name!=='string'||!category.name.trim()||!validMoney(category.budget))throw new Error('A plan category in this planner data is invalid. The original copy has not been changed.');
+        categoryIds.add(String(category.id));
+      }
+    }
+    const goalIds=new Set();
+    for(const goal of result.goals){
+      if(!goal||!goal.id||goalIds.has(String(goal.id))||typeof goal.name!=='string'||!goal.name.trim()||!validMoney(goal.target))throw new Error('A savings goal in this planner data is invalid or duplicated. The original copy has not been changed.');
+      goalIds.add(String(goal.id));
+    }
+    const historyIds=new Set();
+    for(const item of result.history){
+      if(!item||typeof item.id!=='string'||historyIds.has(item.id)||typeof item.createdAt!=='string'||(!item.data&&!(item.kind==='changes'&&Array.isArray(item.changes))))throw new Error('A history record in this planner data is invalid. The original copy has not been changed.');
+      historyIds.add(item.id);
+    }
+    result.settings=result.settings&&typeof result.settings==='object'?result.settings:{};
+    const onboarding=result.settings.onboarding&&typeof result.settings.onboarding==='object'?result.settings.onboarding:{};
+    result.settings.onboarding={step:Number(onboarding.step)||0,complete:Boolean(onboarding.complete),dismissed:Boolean(onboarding.dismissed)};
+    result.settings.rollover=result.settings.rollover||{};
+    result.settings.noSpendDates=Array.isArray(result.settings.noSpendDates)?result.settings.noSpendDates:[];
+    result.settings.editedMonths=result.settings.editedMonths&&typeof result.settings.editedMonths==='object'?result.settings.editedMonths:{};
+    result.settings.reviewedWeeks=Array.isArray(result.settings.reviewedWeeks)?result.settings.reviewedWeeks:[];
+    result.settings.lastCategory=result.settings.lastCategory||'Food';
+    result.sync=result.sync&&typeof result.sync==='object'?result.sync:{revision:null,pending:false,conflict:null};
+    result.sync.revision=typeof result.sync.revision==='string'?result.sync.revision:null;
+    result.sync.pending=Boolean(result.sync.pending);
+    result.sync.conflict=result.sync.conflict||null;
+    return result;
+  }
+  if(raw.schemaVersion&&raw.schemaVersion>SCHEMA)throw new Error('This backup was created by a newer app version. Keep it unchanged and open it with that version.');
+  if(!raw.schemaVersion&&![1,2].includes(raw.v)&&!['cats','goals','months','cash','deposits'].some(key=>Object.prototype.hasOwnProperty.call(raw,key)))throw new Error('This file does not look like a My Money Plan backup.');
+  const original=clone(raw),result=blankState(),currentMonth=monthNow();
+  const oldCats=Array.isArray(raw.cats)?raw.cats:[];
+  const plan=result.plans[0];
+  plan.id='migrated-plan-'+currentMonth;
+  plan.monthlyPay=amount(raw.income);
+  plan.monthlySavings=amount(raw.savePlan);
+  plan.categories=oldCats.map((category,index)=>({id:String(category.id||'legacy-'+index),name:String(category.name||'Other'),budget:amount(category.plan)}));
+  if(!plan.categories.length)plan.categories=initialCategories.map(([id,name])=>({id,name,budget:0}));
+  const oldGoals=Array.isArray(raw.goals)?raw.goals:[];
+  if(oldGoals.length)result.goals=oldGoals.map((goal,index)=>({id:String(goal.id||'migrated-goal-'+index),name:String(goal.name||'Savings goal'),target:amount(goal.target)}));
+  const goalById=new Map(result.goals.map(goal=>[goal.id,goal]));
+  const add=(type,item,extra={})=>{
+    const txAmount=amount(item&&item.amount);
+    if(!txAmount)return;
+    const recordedDate=validDate(item.date);
+    const note=String(item.note||extra.note||'')+(recordedDate?'':' · date not recorded in original data');
+    result.ledger.push({...extra,id:String(item.id||'migrated-'+type+'-'+result.ledger.length),type,amount:txAmount,date:recordedDate?item.date:currentMonth+'-01',category:String(item.category||extra.category||'Other'),note});
+  };
+  const cash=raw.cash&&typeof raw.cash==='object'?raw.cash:{};
+  if(amount(cash.start))add('income',{id:'migrated-opening-'+(cash.from||currentMonth),amount:cash.start,date:cash.from||currentMonth+'-01',note:cash.from?'Opening balance (imported)':'Opening balance imported; original date not recorded'},{category:'Opening balance',subtype:'opening'});
+  (Array.isArray(cash.log)?cash.log:[]).forEach((item,index)=>add('expense',{...item,id:item.id||'migrated-cash-expense-'+index},{category:item.category||'Other'}));
+  (Array.isArray(cash.incomeLog)?cash.incomeLog:[]).forEach((item,index)=>add('income',{...item,id:item.id||'migrated-cash-income-'+index},{category:item.category||'Unexpected income'}));
+  (Array.isArray(raw.deposits)?raw.deposits:[]).forEach((item,index)=>{
+    const goal=goalById.get(String(item.goal));
+    add('saving',{...item,id:item.id||'migrated-saving-'+index},{category:goal?goal.name:'Unassigned savings',goalId:goal?goal.id:'',note:item.note||'Imported savings deposit'});
+  });
+  const months=raw.months&&typeof raw.months==='object'?raw.months:{};
+  for(const [month,data] of Object.entries(months).sort(([left],[right])=>left.localeCompare(right))){
+    if(!validMonth(month)||!data||typeof data!=='object')continue;
+    const spent=data.spent&&typeof data.spent==='object'?data.spent:{};
+    for(const [categoryId,value] of Object.entries(spent).sort(([left],[right])=>left.localeCompare(right))){
+      const txAmount=amount(value);
+      if(!txAmount)continue;
+      const category=plan.categories.find(item=>item.id===categoryId);
+      result.ledger.push({id:'migrated-month-'+month+'-'+categoryId,type:'expense',amount:txAmount,date:lastDay(month),category:category?category.name:'Other',categoryId:category?category.id:'',note:'Imported month total; original transaction date was not recorded',importedMonthTotal:true});
+    }
+    if(amount(data.income))result.ledger.push({id:'migrated-month-income-'+month,type:'income',amount:amount(data.income),date:month+'-01',category:'Monthly pay',note:'Imported monthly pay record',subtype:'payday'});
+  }
+  if(cash.daily)plan.dailyLimit=amount(cash.daily);
+  result.settings.onboarding={step:0,complete:result.ledger.length>0||plan.monthlyPay>0,dismissed:false};
+  result.history=[freshMigrationSnapshot(original)];
+  result.sync={revision:null,pending:true,conflict:null};
+  result.migration={fromVersion:raw.v||raw.schemaVersion||1};
+  return result;
+}
+function errorMessage(error){return error instanceof Error?error.message:'An unexpected error occurred.'}
+function showError(message){const el=$('appError');el.textContent=message;el.hidden=!message}
+function setStatus(message,offline=false){const el=$('status');el.textContent=message;el.classList.toggle('local',offline)}
 function deviceKey(){
   let key=localStorage.getItem(KEY+'-device');
   if(!key){key=crypto.randomUUID();localStorage.setItem(KEY+'-device',key)}
   return key;
 }
-async function requestState(method,data){
-  const response=await fetch('/api/state',{method,headers:{Authorization:'Bearer '+deviceKey(),'Content-Type':'application/json'},body:data===undefined?undefined:JSON.stringify(data)});
-  if(!response.ok)throw new Error(response.status===503?'Neon database is unavailable.':'Cloud sync request failed ('+response.status+').');
-  return response.json();
+function persistLocal(){
+  if(localUnreadable){showError('The original local data could not be copied safely. No local or cloud writes are allowed until it is recovered.');return false}
+  try{
+    localStorage.setItem(KEY,JSON.stringify(state));
+    localExists=true;
+    $('cacheState').textContent=state.sync.pending?'Local changes queued':state.sync.conflict?'Sync conflict':'Connected revision';
+    $('cacheSize').textContent=(new Blob([JSON.stringify(state)]).size/1024).toFixed(1)+' KB stored on this device';
+    return true;
+  }catch(error){
+    showError('Could not save this change in browser storage: '+errorMessage(error)+' Export a backup before continuing.');
+    setStatus('Local storage needs attention',true);
+    return false;
+  }
+}
+async function api(method,body,token=deviceKey()){
+  const response=await fetch('/api/state',{method,headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body)});
+  let payload={};
+  try{payload=await response.json()}catch(error){throw new Error('The server returned an unreadable response.')}
+  return {response,payload};
+}
+function tabFromLegacy(){
+  try{
+    const saved=localStorage.getItem(UI_KEY);
+    if(saved){const parsed=JSON.parse(saved);if(parsed&&typeof parsed==='object'){ui={...ui,...parsed};if(['cash','month','goals','setup'].includes(parsed.tab))tab=parsed.tab}}
+    if(!localStorage.getItem(UI_KEY)){const old=localStorage.getItem(KEY+'-tab2');if(['cash','month','goals','setup'].includes(old))tab=old}
+  }catch(error){showError('Your saved view preferences could not be read. The plan data is still available.')}
+  if(!validDate(ui.date))ui.date=today();
+  if(!validMonth(ui.month))ui.month=ui.date.slice(0,7);
+  if(ui.mode!=='month')ui.mode='day';
+}
+function saveUI(){
+  try{localStorage.setItem(UI_KEY,JSON.stringify({...ui,tab}))}
+  catch(error){showError('Could not save this device’s date and tab preference: '+errorMessage(error))}
+}
+function fingerprintData(data){return hash(JSON.stringify(businessState(data)))}
+function recordDailySnapshot(data=lastRenderedBusiness||businessState(state)){
+  const checkpoint=today();
+  if(state.history.some(item=>item&&item.reason==='Daily checkpoint'&&typeof item.createdAt==='string'&&item.createdAt.slice(0,10)===checkpoint))return;
+  snapshot('Daily checkpoint',data);
+}
+function changed(message='Saved on this device'){
+  state.sync.pending=true;
+  recordDailySnapshot();
+  const saved=persistLocal();
+  setStatus(navigator.onLine?'Changes saved locally · syncing':'Offline · changes saved on this device',true);
+  renderAll(true);
+  if(saved&&navigator.onLine)scheduleSync();
+  if(message)showToast(message);
+}
+function scheduleSync(){
+  clearTimeout(syncTimer);
+  syncTimer=setTimeout(()=>syncNow(),900);
+}
+async function syncNow(){
+  if(syncing||!navigator.onLine||state.sync.conflict||localUnreadable)return;
+  syncing=true;
+  clearTimeout(retryTimer);
+  const previousLastSynced=state.sync.lastSyncedData||null;
+  const currentBusiness=businessState(state);
+  appendSyncChanges(currentBusiness);
+  state.sync.lastSyncedData=currentBusiness;
+  persistLocal();
+  try{
+    const result=await api('PUT',{state,revision:state.sync.revision});
+    if(result.response.status===409){
+      state.sync.lastSyncedData=previousLastSynced;
+      state.sync.conflict={state:result.payload.state,revision:result.payload.revision,receivedAt:new Date().toISOString()};
+      state.sync.pending=true;
+      persistLocal();
+      setStatus('Another version needs your review',true);
+      renderAll(true);
+      return;
+    }
+    if(!result.response.ok){const error=new Error(result.payload.error||'Sync failed ('+result.response.status+').');error.status=result.response.status;throw error}
+    state.sync.revision=result.payload.revision||null;
+    state.sync.pending=false;
+    state.sync.conflict=null;
+    persistLocal();
+    if(!loadError)showError('');
+    setStatus('Saved to Neon');
+    renderAll(true);
+  }catch(error){
+    state.sync.lastSyncedData=previousLastSynced;
+    state.sync.pending=true;
+    persistLocal();
+    if(navigator.onLine){
+      showError('Neon sync did not complete: '+errorMessage(error)+' Your plan remains saved on this device.');
+      setStatus('Sync paused · local copy is safe',true);
+      if(!(error&&[400,401,413].includes(error.status)))retryTimer=setTimeout(()=>syncNow(),15000);
+    }else setStatus('Offline · changes saved on this device',true);
+  }finally{syncing=false}
+}
+function adoptRemote(raw,revision,localHistory=[],keepPending=false){
+  const remote=normalize(raw);
+  const known=new Set(remote.history.map(item=>item&&item.id).filter(Boolean));
+  const knownVersions=new Set(remote.history.map(item=>item&&item.kind+':'+item.reason+':'+item.fingerprint));
+  const extraHistory=localHistory.filter(item=>item&&item.id&&!known.has(item.id)&&!knownVersions.has(item.kind+':'+item.reason+':'+item.fingerprint));
+  remote.history.push(...extraHistory);
+  remote.sync={...remote.sync,revision:typeof revision==='string'?revision:null,pending:Boolean(keepPending||extraHistory.length),conflict:null,lastSyncedData:businessState(remote)};
+  state=remote;persistLocal();renderAll(true);
+}
+async function connect(){
+  const initialFingerprint=fingerprintData(state),initiallyPending=state.sync.pending;
+  try{
+    const {response,payload}=await api('GET');
+    if(!response.ok)throw new Error(payload.error||'Could not load the saved plan.');
+    if(localUnreadable){setStatus('Local data needs recovery',true);return}
+    if(!payload.state){
+      if(localExists){
+        state.sync.revision=null;state.sync.pending=true;persistLocal();await syncNow();
+      }else{
+        setStatus('Ready · saved on this device',true);persistLocal();
+      }
+      return;
+    }
+    const needsMigration=payload.state.schemaVersion!==SCHEMA;
+    const changedDuringLoad=state.sync.pending!==initiallyPending||fingerprintData(state)!==initialFingerprint;
+    const remote=normalize(payload.state);
+    const localFingerprint=localExists?fingerprintData(state):'';
+    const remoteFingerprint=fingerprintData(remote);
+    if((!localExists&&!changedDuringLoad)||localFingerprint===remoteFingerprint&&!changedDuringLoad){
+      adoptRemote(payload.state,payload.revision,state.history,needsMigration||state.sync.pending);
+      if(state.sync.pending){persistLocal();scheduleSync()}
+      setStatus('Connected to Neon');
+      return;
+    }
+    if(state.sync.revision===payload.revision&&state.sync.pending){
+      state.sync.conflict=null;scheduleSync();return;
+    }
+    if(state.sync.pending&&state.sync.revision===payload.revision){
+      scheduleSync();return;
+    }
+    state.sync.conflict={state:payload.state,revision:payload.revision,receivedAt:new Date().toISOString()};
+    state.sync.pending=true;
+    persistLocal();
+    setStatus('Two saved versions · choose one in Setup',true);
+    renderAll(true);
+  }catch(error){
+    setStatus(navigator.onLine?'Neon unavailable · using this device':'Offline · using this device',true);
+    if(localExists)showError('Your local plan is available. Neon sync will retry when the connection returns. '+errorMessage(error));
+  }
+}
+function selection(){
+  if(ui.mode==='month'){
+    const start=ui.month+'-01';
+    return {start,end:lastDay(ui.month),date:lastDay(ui.month),month:ui.month,mode:'month'};
+  }
+  return {start:ui.date,end:ui.date,date:ui.date,month:ui.date.slice(0,7),mode:'day'};
+}
+function addDays(date,delta){const value=new Date(date+'T12:00:00');value.setDate(value.getDate()+delta);return ymd(value)}
+function addMonths(month,delta){const [year,number]=month.split('-').map(Number);return ymd(new Date(year,number-1+delta,1)).slice(0,7)}
+function dateLabel(date,options={weekday:'short',day:'numeric',month:'short',year:'numeric'}){return new Date(date+'T12:00:00').toLocaleDateString('en-KE',options)}
+function planFor(month){
+  return [...state.plans].filter(plan=>plan.effectiveFrom<=month).sort((a,b)=>a.effectiveFrom.localeCompare(b.effectiveFrom)).pop()||null;
+}
+function ensurePlan(month){
+  const exact=state.plans.find(plan=>plan.effectiveFrom===month);
+  if(exact)return exact;
+  const source=planFor(month)||state.plans[0]||newPlan(month);
+  const version=clone(source);version.id=uid();version.effectiveFrom=month;
+  state.plans.push(version);state.plans.sort((a,b)=>a.effectiveFrom.localeCompare(b.effectiveFrom));
+  return version;
+}
+function monthTransactions(month){return state.ledger.filter(item=>item.date&&item.date.slice(0,7)===month)}
+function monthTransactionsThrough(month,date){return monthTransactions(month).filter(item=>item.date<=date)}
+function balanceAt(date){
+  return state.ledger.filter(item=>item.date&&item.date<=date).reduce((total,item)=>total+(item.type==='income'?amount(item.amount):item.type==='expense'||item.type==='saving'?-amount(item.amount):0),0);
+}
+function amountByType(items,type){return items.filter(item=>item.type===type).reduce((total,item)=>total+amount(item.amount),0)}
+function expensesByMonth(month){return amountByType(monthTransactions(month),'expense')}
+function savingsByMonth(month){return amountByType(monthTransactions(month),'saving')}
+function incomeReceived(month){return monthTransactions(month).filter(item=>item.type==='income'&&item.subtype!=='opening').reduce((total,item)=>total+amount(item.amount),0)}
+function incomeReceivedThrough(month,date){return monthTransactionsThrough(month,date).filter(item=>item.type==='income'&&item.subtype!=='opening').reduce((total,item)=>total+amount(item.amount),0)}
+function categorySpent(month,category,through=lastDay(month)){return monthTransactionsThrough(month,through).filter(item=>item.type==='expense'&&(item.categoryId===category.id||item.category===category.name)).reduce((total,item)=>total+amount(item.amount),0)}
+function remainingPlan(month,through=lastDay(month)){
+  const plan=planFor(month);
+  if(!plan||!plan.monthlyPay)return null;
+  const carry=state.settings.rollover[month]?rolloverAmount(month):0;
+  const allocation=plan.categories.reduce((total,item)=>total+amount(item.budget),0)+amount(plan.monthlySavings);
+  return plan.monthlyPay+carry-allocation-amountByType(monthTransactionsThrough(month,through),'expense');
+}
+function rolloverAmount(month){
+  const previous=addMonths(month,-1),plan=planFor(previous);
+  if(!plan)return 0;
+  const received=incomeReceived(previous);
+  const base=received||plan.monthlyPay;
+  return Math.max(0,base-expensesByMonth(previous)-savingsByMonth(previous));
+}
+function safeToSpend(date){
+  const month=date.slice(0,7),plan=planFor(month);
+  const balance=Math.max(0,balanceAt(date));
+  const unspentPlan=remainingPlan(month,date);
+  const available=unspentPlan===null?balance:Math.min(balance,Math.max(0,unspentPlan));
+  const days=Math.max(1,Math.floor((Date.parse(lastDay(month)+'T12:00:00')-Date.parse(date+'T12:00:00'))/86400000)+1);
+  return Math.floor(available/days);
+}
+function runwayEstimate(date,balance){
+  const expenses=state.ledger.filter(item=>item.type==='expense'&&item.date<=date);
+  if(!expenses.length)return {days:null,average:0};
+  const first=expenses.map(item=>item.date).sort()[0];
+  const start=first>addDays(date,-29)?first:addDays(date,-29);
+  const total=expenses.filter(item=>item.date>=start).reduce((sum,item)=>sum+amount(item.amount),0);
+  const elapsed=Math.max(1,Math.floor((Date.parse(date+'T12:00:00')-Date.parse(start+'T12:00:00'))/86400000)+1);
+  const average=Math.round(total/elapsed);
+  return {days:average?Math.floor(Math.max(0,balance)/average):null,average};
+}
+function txText(item){
+  if(item.category==='Opening balance'||item.subtype==='opening')return 'Opening balance';
+  if(item.importedMonthTotal)return (item.category||'Other')+' month total';
+  if(item.type==='saving')return item.category||'Savings';
+  return item.category|| (item.type==='income'?'Income':'Other');
+}
+function entryTitle(type){return type==='income'?'Add income':type==='saving'?'Add savings':'Add expense'}
+function typeSign(item){return item.type==='income'?'+':'−'}
+function moneyClass(item){return item.type==='income'?'good':item.type==='saving'?'':'bad'}
+function txMarkup(item){
+  return `<article class="transaction"><div class="transaction-main"><strong>${esc(txText(item))} · <span class="${moneyClass(item)}">${typeSign(item)}${fmt(item.amount)}</span></strong><span>${esc(dateLabel(item.date,{weekday:'short',day:'numeric',month:'short',year:'numeric'}))}${item.note?' · '+esc(item.note):''}${item.importedMonthTotal?' · estimated date; imported category total':''}</span></div><div class="transaction-actions"><button class="x" type="button" data-edit-tx="${esc(item.id)}" aria-label="Edit ${esc(txText(item))}">✎</button><button class="x" type="button" data-delete-tx="${esc(item.id)}" aria-label="Delete ${esc(txText(item))}">×</button></div></article>`;
+}
+function transactionsMarkup(items,empty){
+  return items.length?`<div class="transactions">${items.map(txMarkup).join('')}</div>`:`<div class="empty-state">${esc(empty)}</div>`;
+}
+function renderPeriod(){
+  const current=selection(),isToday=current.mode==='day'&&current.date===today();
+  $('periodDate').hidden=ui.mode==='month';$('periodMonth').hidden=ui.mode!=='month';
+  if(document.activeElement!==$('periodDate'))$('periodDate').value=ui.date;
+  if(document.activeElement!==$('periodMonth'))$('periodMonth').value=ui.month;
+  $('periodHeading').textContent=ui.mode==='month'?new Date(ui.month+'-15T12:00:00').toLocaleDateString('en-KE',{month:'long',year:'numeric'}):isToday?'Today':dateLabel(ui.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  $('periodHint').textContent=ui.mode==='month'?'This month is selected across every view':'All views use this date';
+  $('periodMode').textContent=ui.mode==='day'?'View month':'View a day';
+  $('pastBanner').hidden=ui.mode==='day'?ui.date===today():ui.month===monthNow();
+  $('pastLabel').textContent=ui.mode==='month'?'Viewing '+new Date(ui.month+'-15T12:00:00').toLocaleDateString('en-KE',{month:'long',year:'numeric'}):'Viewing '+dateLabel(ui.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+}
+function renderTabs(){
+  for(const name of ['cash','month','goals','setup']){
+    const selected=tab===name;
+    $('tab-'+name).setAttribute('aria-selected',String(selected));
+    $('tab-'+name).tabIndex=selected?0:-1;
+    $('p-'+name).hidden=!selected;
+  }
+}
+function renderToday(){
+  const current=selection(),date=current.date,month=current.month,plan=planFor(month);
+  const balance=balanceAt(date),safe=safeToSpend(date),runway=runwayEstimate(date,balance);
+  const items=state.ledger.filter(item=>item.date>=current.start&&item.date<=current.end).sort((a,b)=>b.date.localeCompare(a.date));
+  const todayExpenses=amountByType(items.filter(item=>item.date===date),'expense');
+  const monthlyPlan=remainingPlan(month,date);
+  const monthEnd=lastDay(month);
+  const safeHeading=ui.mode==='month'?'Money left by month end':date===today()?'Safe to spend today':'Safe to spend on '+dateLabel(date,{day:'numeric',month:'short'});
+  const actualExpense=monthTransactions(month).filter(item=>item.date<=date&&item.type==='expense');
+  const expenseSoFar=actualExpense.reduce((sum,item)=>sum+amount(item.amount),0);
+  const selectedPlan=plan?amount(plan.categories.reduce((sum,item)=>sum+amount(item.budget),0)):0;
+  const monthLeft=plan&&plan.monthlyPay?Math.max(0,plan.monthlyPay+ (state.settings.rollover[month]?rolloverAmount(month):0)-selectedPlan-amount(plan.monthlySavings)-expenseSoFar):Math.max(0,balance);
+  const received=incomeReceivedThrough(month,date);
+  const unassigned=plan&&received?received-plan.categories.reduce((sum,item)=>sum+amount(item.budget),0)-amount(plan.monthlySavings):null;
+  const isPast=date<today();
+  const gap=isPast&&!state.ledger.some(item=>item.date===date&&item.type==='expense')&&!state.settings.noSpendDates.includes(date);
+  const markedNoSpend=state.settings.noSpendDates.includes(date);
+  const weekStart=addDays(date,-((new Date(date+'T12:00:00').getDay()+6)%7));
+  const weekEnd=addDays(weekStart,6);
+  const weekItems=state.ledger.filter(item=>item.type==='expense'&&item.date>=weekStart&&item.date<=weekEnd&&item.date<=date);
+  const weekTotal=amountByType(weekItems,'expense'),weekKey=weekStart;
+  const checkin=state.settings.weeklyCheckin!==false&&!state.settings.reviewedWeeks.includes(weekKey);
+  $('todayView').innerHTML=
+   `${!state.settings.onboarding.complete&&!state.settings.onboarding.dismissed?`<div class="card wide"><div class="card-head"><div class="card-title"><span class="eyebrow">A gentle start</span><h2>Give every shilling a job</h2><p class="note">Three short steps set up a useful plan. You can skip or come back any time.</p></div><button class="btn ghost" type="button" data-resume-setup>Continue setup</button></div></div>`:!state.settings.onboarding.complete?`<div class="card wide"><div class="card-head"><div class="card-title"><span class="eyebrow">Setup is ready when you are</span><h2>Want to finish your money plan?</h2><p class="note">Your transactions are safe. Resume the three-step setup whenever you like.</p></div><button class="btn ghost" type="button" data-resume-setup>Resume setup</button></div></div>`:''}
+    ${ui.mode==='month'?`<div class="past-banner"><span>Month view selected · safe-to-spend is estimated for ${dateLabel(date,{day:'numeric',month:'short'})}, the month end.</span></div>`:''}
+    <div class="card wide"><div class="card-head"><div class="card-title"><span class="eyebrow">${ui.mode==='month'?'Month-end cash position':date===today()?'Today / cash position':'Past-day cash position'}</span><h2>${esc(safeHeading)}</h2><p class="note">${plan&&plan.monthlyPay?'Based on your balance, plan, and '+(monthEnd===date?'month-end':'remaining days')+'.':'A calm daily guide from the income and opening balance you have logged.'}</p></div><div class="runway"><span class="label">${esc(safeHeading)}</span><strong>${fmt(safe)}</strong><span>${fmt(balance)} cash available · ${fmt(Math.max(0,monthlyPlan===null?balance:monthlyPlan))} unspent plan</span></div></div>
+      <div class="stats"><div class="stat"><span class="label">Cash available</span><b class="num">${fmt(balance)}</b></div><div class="stat"><span class="label">Spent ${ui.mode==='month'?'this month':date===today()?'today':'on '+dateLabel(date,{day:'numeric',month:'short'})}</span><b class="num">${fmt(ui.mode==='month'?amountByType(monthTransactionsThrough(month,date),'expense'):todayExpenses)}</b></div><div class="stat"><span class="label">Received this month</span><b class="num">${fmt(received)}</b></div><div class="stat"><span class="label">Saved this month</span><b class="num">${fmt(amountByType(monthTransactionsThrough(month,date),'saving'))}</b></div><div class="stat"><span class="label">Month remaining</span><b class="num">${fmt(monthLeft)}</b></div><div class="stat"><span class="label">Estimated runway</span><b class="num">${runway.days===null?'Not enough data':runway.days+' days'}</b><span class="note">${runway.average?fmt(runway.average)+' average daily spend · last 30 days':'Log expenses to estimate'}</span></div></div>
+      ${unassigned!==null?`<p class="${unassigned<0?'warnbox':'flow-note'}">${unassigned<0?'Your current plan is '+fmt(-unassigned)+' above pay received.':'KSh '+Math.round(unassigned).toLocaleString('en-KE')+' unassigned after this month’s planned costs and savings.'} ${unassigned>0?`<button class="text-button" type="button" data-allocate-savings>Put some toward a goal</button>`:''}</p>`:''}
+      <div class="quick-actions"><button class="btn" type="button" data-quick="expense">＋ Add expense</button><button class="btn ghost" type="button" data-quick="income">＋ Add income</button></div>
+      <div class="actions"><button class="btn ghost" type="button" data-quick="saving">Add savings</button><button class="btn ghost" type="button" data-quick="income" data-payday="true">Log payday</button></div>
+    </div>
+    <div class="card"><div class="card-title"><span class="eyebrow">One ledger</span><h2>${ui.mode==='month'?'Money in and out this month':'Activity for '+dateLabel(date,{weekday:'long',day:'numeric',month:'short'})}</h2><p class="note">One entry updates every view. Select any transaction to edit it.</p></div>${transactionsMarkup(items,'Nothing logged in this period yet. Add an expense or income to start.')}</div>
+    ${gap?`<div class="card wide"><p class="note">No spending logged for ${dateLabel(date,{weekday:'short',day:'numeric',month:'short'})}. Add anything you missed, or mark that there was no spending.</p><div class="actions"><button class="btn ghost" type="button" data-quick="expense">Add spending</button><button class="btn ghost" type="button" data-mark-no-spend="${esc(date)}">Mark no spending</button></div></div>`:markedNoSpend?`<div class="card wide"><p class="flow-note">Marked as a no-spend day. You can still add an entry if you need to.</p><button class="btn ghost" type="button" data-unmark-no-spend="${esc(date)}">Undo no-spend mark</button></div>`:''}
+    ${checkin?`<div class="card wide"><div class="card-title"><span class="eyebrow">Weekly check-in</span><h2>A quick look, no judgement</h2><p class="note">You logged ${weekItems.length} expense${weekItems.length===1?'':'s'} totaling ${fmt(weekTotal)} this week (${dateLabel(weekStart,{day:'numeric',month:'short'})}–${dateLabel(weekEnd,{day:'numeric',month:'short'})}).</p></div><button class="btn ghost" type="button" data-review-week="${esc(weekKey)}">Done for this week</button></div>`:''}`;
+}
+function renderMonth(){
+  const current=selection(),month=current.month,plan=planFor(month),cutoff=current.mode==='day'?current.date:lastDay(month),items=monthTransactionsThrough(month,cutoff);
+  const income=incomeReceivedThrough(month,cutoff),expenses=amountByType(items,'expense'),savings=amountByType(items,'saving'),endBalance=balanceAt(cutoff);
+  const plannedCosts=plan?plan.categories.reduce((sum,item)=>sum+amount(item.budget),0):0;
+  const budgetLeft=plan&&plan.monthlyPay?remainingPlan(month,cutoff):null;
+  const topCategory=plan&&plan.categories.map(category=>({name:category.name,spent:categorySpent(month,category,cutoff)})).sort((a,b)=>b.spent-a.spent)[0];
+  let insight='Log transactions to reveal a useful pattern for this month.';
+  if(topCategory&&topCategory.spent)insight=topCategory.name+' is your highest logged category at '+fmt(topCategory.spent)+'.';
+  if(budgetLeft!==null&&budgetLeft<0)insight='You have spent '+fmt(-budgetLeft)+' beyond the plan so far. Review it gently and adjust what remains.';
+  $('monthView').innerHTML=
+   `<div class="card wide"><div class="card-head"><div class="card-title"><span class="eyebrow">Month / plan and progress</span><h2>${esc(monthLabel(month))}</h2><p class="note">${current.mode==='month'?'Full-month view':'Progress through '+dateLabel(cutoff,{day:'numeric',month:'short'})}. Every total comes from the same ledger.</p></div>${state.settings.editedMonths[month]?'<span class="pill">Edited after month end</span>':''}</div>
+     <div class="stats"><div class="stat"><span class="label">Pay received</span><b class="num">${fmt(income)}</b><span class="note">${plan?'Plan: '+fmt(plan.monthlyPay):'No plan saved for this month'}</span></div><div class="stat"><span class="label">Spent</span><b class="num">${fmt(expenses)}</b><span class="note">Planned costs: ${fmt(plannedCosts)}</span></div><div class="stat"><span class="label">Savings</span><b class="num">${fmt(savings)}</b><span class="note">Plan: ${fmt(plan?plan.monthlySavings:0)}</span></div><div class="stat"><span class="label">Balance ${current.mode==='month'?'at month end':'on '+dateLabel(cutoff,{day:'numeric',month:'short'})}</span><b class="num">${fmt(endBalance)}</b></div></div>
+     <p class="flow-note">${esc(insight)}</p>
+     ${budgetLeft!==null?`<p class="${budgetLeft<0?'warnbox':'note'}">Planned spending remaining after logged expenses: ${fmt(Math.max(0,budgetLeft))}${budgetLeft<0?' · above plan by '+fmt(-budgetLeft):''}</p>`:'<p class="note">Add a dated plan in Setup to compare planned and actual spending.</p>'}
+     <label class="rollover"><input id="rolloverToggle" type="checkbox" ${state.settings.rollover[month]?'checked':''}> Roll unspent money from the previous month into this plan (${fmt(rolloverAmount(month))})</label>
+   </div>
+   <div class="card"><div class="card-title"><span class="eyebrow">Glanceable plan</span><h2>Spending by category</h2><p class="note">Actual spending compared with the plan effective in this month.</p></div>${plan&&plan.categories.length?`<div class="daily-bars">${plan.categories.map(category=>{const spent=categorySpent(month,category,cutoff),budget=amount(category.budget),pct=budget?Math.min(100,spent/budget*100):spent?100:0;return `<div class="daily-bar"><span>${esc(category.name)}</span><div class="meter" role="progressbar" aria-label="${esc(category.name)} plan used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}"><i style="width:${pct}%"></i></div><b>${fmt(spent)} / ${fmt(budget)}</b></div>`}).join('')}</div>`:'<p class="empty-state">No plan was recorded for this month.</p>'}</div>
+   <div class="card"><div class="card-title"><span class="eyebrow">Activity / ${items.length} entries</span><h2>Month ledger</h2></div>${transactionsMarkup([...items].sort((a,b)=>b.date.localeCompare(a.date)),'No entries logged this month.')}</div>
+   <div class="card"><div class="card-title"><span class="eyebrow">Month rhythm</span><h2>End-of-month review</h2><p class="note">Actual pay ${fmt(income)} · planned costs ${fmt(plannedCosts)} · saved ${fmt(savings)} of ${fmt(plan?plan.monthlySavings:0)} planned.</p></div><p class="flow-note">${esc(insight)}</p><label class="rollover"><input id="weeklyToggle" type="checkbox" ${state.settings.weeklyCheckin===false?'':'checked'}> Show a short weekly check-in</label></div>`;
+}
+function renderGoals(){
+  const date=selection().end,allSavings=state.ledger.filter(item=>item.type==='saving'&&item.date<=date);
+  const total=amountByType(allSavings,'saving'),plan=planFor(date.slice(0,7));
+  $('goalsView').innerHTML=
+   `<div class="card wide"><div class="card-head"><div class="card-title"><span class="eyebrow">Goals / ${esc(dateLabel(date,{day:'numeric',month:'short',year:'numeric'}))}</span><h2>Progress from actual savings</h2><p class="note">Deposits are ledger entries and reduce your available cash. Nothing is counted twice.</p></div><button class="btn" type="button" data-quick="saving">＋ Add to a goal</button></div><div class="stats"><div class="stat good"><span class="label">Saved by this date</span><b class="num">${fmt(total)}</b></div><div class="stat"><span class="label">Goals</span><b class="num">${state.goals.length}</b></div></div></div>
+   <div class="card wide"><div class="card-title"><span class="eyebrow">Your goals</span><h2>Build progress at your pace</h2></div>${state.goals.length?state.goals.map(goal=>{const saved=amountByType(allSavings.filter(item=>item.goalId===goal.id),'saving'),target=amount(goal.target),left=Math.max(0,target-saved),percent=target?Math.min(100,Math.round(saved/target*100)):0;const monthly=plan?amount(plan.monthlySavings):0;const eta=left===0&&target?'Goal reached':monthly?'About '+Math.ceil(left/monthly)+' months at your planned savings':'Set a monthly savings plan for an estimate';return `<div class="goal"><div class="g-top"><div><strong>${esc(goal.name)}</strong><p class="note">${fmt(saved)} saved${target?' · '+percent+'%':''}</p></div><b>${target?fmt(target):'No target'}</b><button class="x" type="button" data-delete-goal="${esc(goal.id)}" aria-label="Delete goal ${esc(goal.name)}">×</button></div><div class="meter"><i style="width:${percent}%"></i></div><div class="g-foot"><span>${target?fmt(left)+' to go':'Add a target'}</span><span>${esc(eta)}</span></div></div>`}).join(''):'<p class="empty-state">No goals yet. Add one below.'}</div>
+   <div class="card"><div class="card-title"><span class="eyebrow">Add a goal</span><h2>Choose what matters</h2></div><form class="form" id="goalForm"><label>Goal name<input id="goalName" maxlength="60" required></label><label>Target (KSh)<input id="goalTarget" type="number" min="0" inputmode="numeric" placeholder="Optional"></label><button class="btn full" type="submit">Add goal</button></form></div>
+   <div class="card"><div class="card-title"><span class="eyebrow">Savings ledger</span><h2>Recent deposits</h2></div>${transactionsMarkup([...allSavings].sort((a,b)=>b.date.localeCompare(a.date)),'No savings deposits recorded by this date.')}</div>`;
+}
+function historyValue(value){
+  const text=JSON.stringify(value);
+  return text.length>120?text.slice(0,117)+'…':text;
+}
+function renderWizard(plan){
+  const onboarding=state.settings.onboarding;
+  const step=Math.min(2,Math.max(0,Number(onboarding.step)||0));
+  const dots=`<div class="step-dots" aria-label="Step ${step+1} of 3">${[0,1,2].map(index=>`<span class="${index===step?'active':''}"></span>`).join('')}</div>`;
+  if(step===0)return `<div class="card wide"><div class="card-head"><div class="card-title"><span class="eyebrow">Step 1 of 3 / Your income</span><h2>What usually comes in each month?</h2><p class="note">This is a plan, not a transaction. Log the actual pay when it arrives.</p></div>${dots}</div><form class="form wizard-form" data-wizard-step="0"><label>Monthly pay (KSh)<input id="wizardPay" type="number" min="0" inputmode="numeric" value="${plan.monthlyPay||''}" autofocus></label><button class="btn" type="submit">Next</button></form><button class="text-button" type="button" data-skip-wizard>Skip for now</button></div>`;
+  if(step===1)return `<div class="card wide"><div class="card-head"><div class="card-title"><span class="eyebrow">Step 2 of 3 / Fixed costs</span><h2>Give essentials a place</h2><p class="note">You can adjust these any time. They become a dated plan for ${esc(monthLabel(plan.effectiveFrom))}.</p></div>${dots}</div><form class="form wizard-form" data-wizard-step="1">${plan.categories.map(category=>`<label>${esc(category.name)} (KSh)<input id="wizard-budget-${esc(category.id)}" type="number" min="0" inputmode="numeric" data-wizard-budget="${esc(category.id)}" value="${category.budget||''}"></label>`).join('')}<button class="btn full" type="submit">Next</button></form><button class="text-button" type="button" data-skip-wizard>Skip for now</button></div>`;
+  return `<div class="card wide"><div class="card-head"><div class="card-title"><span class="eyebrow">Step 3 of 3 / Savings</span><h2>Choose a savings goal</h2><p class="note">Start small. You can change the goal and amount later.</p></div>${dots}</div><form class="form wizard-form" data-wizard-step="2"><label>Save each month (KSh)<input id="wizardSavings" type="number" min="0" inputmode="numeric" value="${plan.monthlySavings||''}"></label><label>First goal<input id="wizardGoalName" maxlength="60" value="${esc(state.goals[0]?.name||'Emergency fund')}"></label><label>Goal target (KSh)<input id="wizardGoalTarget" type="number" min="0" inputmode="numeric" value="${state.goals[0]?.target||''}"></label><button class="btn full" type="submit">Finish setup</button></form><button class="text-button" type="button" data-skip-wizard>Skip for now</button></div>`;
+}
+function monthLabel(month){return new Date(month+'-15T12:00:00').toLocaleDateString('en-KE',{month:'long',year:'numeric'})}
+function renderSetup(){
+  const month=selection().month,plan=planFor(month)||state.plans[0]||newPlan(month),wizard=state.settings.onboarding;
+  const conflict=state.sync.conflict;
+  const conflictCard=conflict?`<div class="card wide"><div class="card-title"><span class="eyebrow">Two versions are safely kept</span><h2>Choose which copy to continue with</h2><p class="note">${conflict.state?'Neither version has been discarded. The other copy is saved in history before your choice is synced.':'The cloud copy is no longer available. Keep this device’s version to recreate it; the current local plan and the conflict response are preserved.'}</p></div><div class="actions"><button class="btn" type="button" data-conflict-choice="local">Keep this device’s plan</button><button class="btn ghost" type="button" data-conflict-choice="remote" ${conflict.state?'':'disabled'}>Use the other device’s plan</button></div></div>`:'';
+  const wizardCard=!wizard.complete&&!wizard.dismissed?renderWizard(plan):!wizard.complete?`<div class="card wide"><div class="card-title"><span class="eyebrow">Setup paused</span><h2>Continue your three steps when ready</h2><p class="note">Your plan and ledger remain usable. Resume anytime.</p></div><button class="btn ghost" type="button" data-resume-wizard>Resume setup</button></div>`:'';
+  const planLabel=plan.effectiveFrom===month?'Plan effective from '+monthLabel(plan.effectiveFrom):plan.effectiveFrom<=month?'Using plan effective from '+monthLabel(plan.effectiveFrom):'No plan recorded for '+monthLabel(month);
+  const planCard=wizard.complete||wizard.dismissed?`<div class="card"><div class="card-head"><div class="card-title"><span class="eyebrow">${esc(planLabel)}</span><h2>Pay and savings target</h2><p class="note">Editing this month creates a dated version; earlier months remain unchanged. ${plan.effectiveFrom>month?'Values are seeded from a later plan because no earlier version was saved.':''}</p></div></div><div class="form"><label>Monthly pay plan (KSh)<input id="planPay" type="number" min="0" inputmode="numeric" value="${plan.monthlyPay||''}"></label><label>Monthly savings plan (KSh)<input id="planSavings" type="number" min="0" inputmode="numeric" value="${plan.monthlySavings||''}"></label></div><div class="flow-note">Planned costs ${fmt(plan.categories.reduce((sum,category)=>sum+amount(category.budget),0))} + planned savings ${fmt(plan.monthlySavings)} ${plan.monthlyPay?'of '+fmt(plan.monthlyPay)+' monthly pay':''}. Treat the remaining amount as flexible.</div></div>
+   <div class="card"><div class="card-head"><div class="card-title"><span class="eyebrow">Dated plan</span><h2>Monthly costs</h2><p class="note">A plan version applies from its effective month until the next version.</p></div></div><div id="planCategories">${plan.categories.map(category=>`<div class="edit"><input id="plan-name-${esc(category.id)}" type="text" maxlength="50" data-plan-name="${esc(category.id)}" value="${esc(category.name)}" aria-label="Category name"><input id="plan-budget-${esc(category.id)}" class="amt" type="number" min="0" inputmode="numeric" data-plan-budget="${esc(category.id)}" value="${category.budget||''}" aria-label="Planned amount for ${esc(category.name)}"><button class="x" type="button" data-delete-category="${esc(category.id)}" aria-label="Remove ${esc(category.name)} from this plan">×</button></div>`).join('')}</div><button class="btn ghost" type="button" data-add-category>＋ Add a cost</button><h3 class="label">Plan versions</h3><div class="history-list">${[...state.plans].sort((a,b)=>b.effectiveFrom.localeCompare(a.effectiveFrom)).map(version=>`<div class="history-item"><span>${esc(monthLabel(version.effectiveFrom))} · ${fmt(version.monthlyPay)} pay</span><span>${version.effectiveFrom===month?'Selected':'Effective from '+esc(version.effectiveFrom)}</span></div>`).join('')}</div></div>`:'';
+  const history=state.history.filter(item=>item&&(item.data||item.kind==='changes')).reverse();
+  const conflictAdvice=conflict?'<p class="note">Resolve the conflict above to resume syncing. Your offline edits are saved here.</p>':'';
+  $('setupView').innerHTML=
+   `${conflictCard}${wizardCard}${planCard}
+    ${wizard.complete||wizard.dismissed?`<div class="card"><div class="card-title"><span class="eyebrow">Goals / current view date</span><h2>Manage goals and targets</h2></div><div class="history-list">${state.goals.map(goal=>`<div class="edit"><input id="goal-name-${esc(goal.id)}" type="text" maxlength="60" data-goal-name="${esc(goal.id)}" value="${esc(goal.name)}" aria-label="Goal name"><input id="goal-target-${esc(goal.id)}" class="amt" type="number" min="0" inputmode="numeric" data-goal-target="${esc(goal.id)}" value="${goal.target||''}" aria-label="Target for ${esc(goal.name)}"><button class="x" type="button" data-delete-goal="${esc(goal.id)}" aria-label="Delete ${esc(goal.name)}">×</button></div>`).join('')}</div></div>`:''}
+    <div class="card wide"><div class="card-head"><div class="card-title"><span class="eyebrow">Version history</span><h2>Go back or restore</h2><p class="note">Daily snapshots can be restored. Expand before-sync records to review what changed. Restoring keeps the version it replaces.</p></div><div class="actions"><button class="btn ghost" type="button" id="exportHistory">Export all history (JSON)</button><button class="btn ghost" type="button" id="chooseImport">Import JSON</button><input id="importFile" type="file" accept="application/json,.json" hidden aria-label="Select planner JSON to import">${corruptCache?'<button class="btn ghost" type="button" id="downloadRecovery">Download untouched local copy</button>':''}</div></div>${history.length?`<div class="history-list">${history.map(item=>`<div class="history-item"><span><strong>${esc(item.reason)}</strong><br><span class="note">${esc(new Date(item.createdAt).toLocaleString('en-KE'))}</span>${item.kind==='changes'?`<details class="history-diff"><summary>${item.changes.length} saved changes</summary><ul>${item.changes.map(change=>`<li><code>${esc(change.path)}</code>: ${esc(change.beforeExists?historyValue(change.before):'not set')} → ${esc(change.afterExists?historyValue(change.after):'not set')}</li>`).join('')}</ul></details>`:''}</span>${item.data?`<button class="btn ghost" type="button" data-restore="${esc(item.id)}">Restore</button>`:''}</div>`).join('')}</div>`:'<p class="empty-state">A snapshot will appear after your first saved change.</p>'}</div>
+    <div class="card wide"><div class="card-title"><span class="eyebrow">Device safety</span><h2>Backup, link and sync</h2><p class="note">Your device recovery key is the bearer credential for this plan. Keep it private, like a password.</p></div>${conflictAdvice}<div class="split"><div class="card-title"><label class="label" for="recoveryKey">Device recovery key</label><input id="recoveryKey" type="text" readonly value="" placeholder="Reveal to copy or record"><div class="actions"><button class="btn ghost" type="button" id="revealKey">Show recovery key</button><button class="btn ghost" type="button" id="copyKey">Copy key</button></div></div><div class="card-title"><label class="label" for="linkKey">Link this device to an existing plan</label><input id="linkKey" type="text" autocomplete="off" placeholder="Paste recovery key"><button class="btn ghost" type="button" id="linkDevice">Verify and link</button></div></div><div class="cache-top"><div class="card-title"><h3>Local cache</h3><p class="note">Offline changes stay on this device and sync when connected.</p></div><div class="cache-meta"><strong id="cacheState">Checking</strong><span id="cacheSize">Checking stored data</span></div></div><button class="btn ghost" type="button" id="clearCache">Clear local plan cache</button></div>`;
+}
+function renderAll(preserveFocus=false){
+  const active=preserveFocus?document.activeElement:null;
+  const focusId=active&&active.id,selectionStart=active&&typeof active.selectionStart==='number'?active.selectionStart:null,selectionEnd=active&&typeof active.selectionEnd==='number'?active.selectionEnd:null;
+  renderPeriod();renderTabs();renderToday();renderMonth();renderGoals();renderSetup();
+  lastRenderedBusiness=businessState(state);
+  $('status').classList.toggle('local',Boolean(state.sync.pending||state.sync.conflict||!navigator.onLine));
+  if(state.sync.conflict)$('status').textContent='Two versions safely kept · review in Setup';
+  if(state.sync.pending&&!state.sync.conflict)$('status').textContent=navigator.onLine?'Changes saved locally · syncing':'Offline · changes saved on this device';
+  if(focusId&&$(focusId)){
+    const target=$(focusId);target.focus();
+    if(selectionStart!==null&&typeof target.setSelectionRange==='function'&&target.type!=='number'){try{target.setSelectionRange(selectionStart,selectionEnd)}catch(error){showError('Text focus could not be restored; your entry is still saved.')}}
+  }
+}
+function showToast(message,undo){
+  $('toastMessage').textContent=message;
+  undoAction=undo||null;
+  $('undoButton').hidden=!undoAction;
+  $('toast').hidden=false;
+  clearTimeout(showToast.timer);
+  showToast.timer=setTimeout(()=>{$('toast').hidden=true;undoAction=null},undo?12000:4500);
+}
+function markEdited(month){
+  if(month<monthNow())state.settings.editedMonths[month]=true;
+}
+function mutate(message){
+  const month=selection().month;
+  state.settings.editedMonths=state.settings.editedMonths||{};
+  markEdited(month);
+  changed(message);
+}
+function openEntry(type='expense',item=null,payday=false){
+  editingId=item?item.id:null;
+  entryType=item?item.type:type;
+  selectedCategory=item?item.category:(payday&&type==='income'?'Monthly pay':state.settings.lastCategory||'Food');
+  $('entryTitle').textContent=item?'Edit transaction':entryTitle(entryType);
+  $('entryEyebrow').textContent=item?'Edit any period':'Quick add · '+entryTitle(entryType);
+  $('entryAmount').value=item?String(item.amount):'';
+  const defaultEntryDate=selection().mode==='month'&&selection().month===monthNow()?today():selection().date;
+  $('entryDate').value=item?item.date:defaultEntryDate;
+  $('entryNote').value=item?item.note||'':'';
+  $('entryPayday').checked=item?item.subtype==='payday':Boolean(payday);
+  $('entryError').textContent='';
+  $('mpesaPaste').value='';$('mpesaResult').textContent='';
+  renderEntryControls(item);
+  const dialog=$('entryDialog');
+  if(!dialog.open)dialog.showModal();
+  requestAnimationFrame(()=>$('entryAmount').focus());
+}
+function renderEntryControls(item=null){
+  const types=[['expense','Expense'],['income','Income'],['saving','Saving']];
+  $('entryTypes').innerHTML=types.map(([type,label])=>`<button class="type-choice" type="button" data-entry-type="${type}" aria-pressed="${entryType===type}">${label}</button>`).join('');
+  $('entryTitle').textContent=item?'Edit transaction':entryTitle(entryType);
+  $('saveEntry').textContent=item?'Save changes':entryTitle(entryType);
+  $('categoryArea').hidden=entryType==='saving';
+  $('goalArea').hidden=entryType!=='saving';
+  $('paydayArea').hidden=entryType!=='income';
+  const plan=planFor(selection().month),list=entryType==='income'?['Monthly pay','Unexpected income','Refund','Side work','Gift','Opening balance','Other income']:(plan?plan.categories.map(category=>category.name):['Food','Transport','Other']);
+  if(entryType==='expense'&&!list.includes(selectedCategory))selectedCategory=list.find(name=>name===state.settings.lastCategory)||list[0]||'Other';
+  if(entryType==='income'&&!list.includes(selectedCategory))selectedCategory='Unexpected income';
+  $('categoryChips').innerHTML=list.map(name=>`<button class="chip" type="button" data-category="${esc(name)}" aria-pressed="${selectedCategory===name}">${esc(name)}</button>`).join('');
+  const currentGoal=item&&item.goalId||state.goals[0]?.id||'';
+  $('entryGoal').innerHTML=state.goals.length?state.goals.map(goal=>`<option value="${esc(goal.id)}" ${currentGoal===goal.id?'selected':''}>${esc(goal.name)}</option>`).join(''):'<option value="">Add a goal first</option>';
+}
+function parseQuick(text){
+  const matches=[...String(text).matchAll(/\d[\d,]*(?:\.\d{1,2})?/g)];
+  if(!matches.length)return {amount:0,note:String(text).trim()};
+  const match=matches[matches.length-1],raw=match[0].replace(/,/g,'');
+  const value=amount(raw),note=String(text).slice(0,match.index)+String(text).slice(match.index+match[0].length);
+  return {amount:value,note:note.replace(/^[\s:,-]+|[\s:,-]+$/g,'').trim()};
+}
+function suggestCategory(note){
+  const text=String(note).toLowerCase();
+  const candidates=[['food',['food'],/\b(lunch|breakfast|supper|food|grocer|nyama|meal|snack|market)\b/],['transport',['transport','fare'],/\b(fare|matatu|boda|uber|bolt|bus|fuel|taxi)\b/],['rent',['rent'],/\b(rent|landlord)\b/],['utilities',['utilities','water','wifi','electricity'],/\b(water|electric|token|kplc|power|wifi)\b/],['airtime',['airtime'],/\b(airtime|data|bundle)\b/]];
+  const plan=planFor(selection().month);
+  for(const [id,aliases,regex] of candidates){const category=plan&&plan.categories.find(item=>item.id===id||aliases.some(alias=>item.name.toLowerCase().includes(alias)));if(regex.test(text)&&category)return category.name}
+  return '';
+}
+function parseMpesa(text){
+  const raw=String(text),amountMatch=raw.match(/\b(?:KSh|KES)\s*\.?\s*([\d,]+(?:\.\d{1,2})?)/i);
+  if(!amountMatch)return {error:'Could not find a KSh amount. Nothing has been saved.'};
+  const parsedAmount=amount(amountMatch[1].replace(/,/g,''));
+  if(!parsedAmount)return {error:'The message amount is not a positive number.'};
+  let date='';
+  const dateMatch=raw.match(/\b(\d{1,2})[/-](\d{1,2})[/-](\d{2,4})\b/);
+  if(dateMatch){
+    let year=Number(dateMatch[3]);if(year<100)year+=2000;
+    const candidate=year+'-'+pad(Number(dateMatch[2]))+'-'+pad(Number(dateMatch[1]));
+    const valid=new Date(candidate+'T12:00:00');
+    if(valid.getFullYear()===year&&valid.getMonth()+1===Number(dateMatch[2])&&valid.getDate()===Number(dateMatch[1]))date=candidate;
+  }
+  const source=raw.match(/\b(?:to|from|at)\s+([A-Za-z][A-Za-z0-9 &.'-]{1,50})/i);
+  const note=source?source[1].trim().replace(/[.,;].*$/,''):'';
+  const type=/\b(received|credited|deposit(?:ed)?)\b/i.test(raw)?'income':'expense';
+  return {amount:parsedAmount,date,note,type};
+}
+function saveEntry(event){
+  event.preventDefault();
+  const parsed=parseQuick($('entryAmount').value);
+  if(!parsed.amount){$('entryError').textContent='Enter an amount, or type something like “lunch 280”.';$('entryAmount').focus();return}
+  const date=$('entryDate').value;
+  if(!validDate(date)){$('entryError').textContent='Choose a valid date.';$('entryDate').focus();return}
+  if(entryType==='saving'&&!$('entryGoal').value){$('entryError').textContent='Add a savings goal before logging a deposit.';return}
+  const note=$('entryNote').value.trim()||parsed.note;
+  const category=entryType==='expense'?(selectedCategory||suggestCategory(note)||'Other'):entryType==='income'?(selectedCategory||'Unexpected income'):(state.goals.find(goal=>goal.id===$('entryGoal').value)?.name||'Savings');
+  const payday=entryType==='income'&&$('entryPayday').checked;
+  const entry={id:editingId||uid(),type:entryType,amount:parsed.amount,date,category,note:note.slice(0,120)};
+  if(entryType==='saving')entry.goalId=$('entryGoal').value;
+  if(payday)entry.subtype='payday';
+  else if(entryType==='income'&&category==='Opening balance')entry.subtype='opening';
+  if(entryType==='expense'){
+    const categoryPlan=planFor(date.slice(0,7))?.categories.find(item=>item.name===category);
+    if(categoryPlan)entry.categoryId=categoryPlan.id;
+  }
+  const prior=editingId?state.ledger.find(item=>item.id===editingId):null;
+  if(prior){
+    const index=state.ledger.indexOf(prior);
+    state.ledger[index]={...prior,...entry};
+    if(!Object.prototype.hasOwnProperty.call(entry,'categoryId'))delete state.ledger[index].categoryId;
+    if(!Object.prototype.hasOwnProperty.call(entry,'goalId'))delete state.ledger[index].goalId;
+    if(!Object.prototype.hasOwnProperty.call(entry,'subtype'))delete state.ledger[index].subtype;
+  }else state.ledger.push(entry);
+  if(entryType==='expense'){state.settings.lastCategory=category;state.settings.noSpendDates=state.settings.noSpendDates.filter(value=>value!==date)}
+  if(prior)markEdited(prior.date.slice(0,7));
+  markEdited(date.slice(0,7));
+  state.sync.pending=true;
+  recordDailySnapshot();
+  persistLocal();
+  $('entryDialog').close();
+  $('entryForm').reset();
+  renderAll();
+  if(navigator.onLine)scheduleSync();
+  if(prior)showToast('Transaction updated');
+  else showToast(entryType==='income'?'Income added to your balance':entryType==='saving'?'Savings added and cash updated':'Expense added',()=>{state.ledger=state.ledger.filter(item=>item.id!==entry.id);mutate('Entry removed · undo complete')});
+  if(payday){
+    const savedPlan=planFor(date.slice(0,7)),unassigned=incomeReceivedThrough(date.slice(0,7),date)-(savedPlan?.categories||[]).reduce((sum,item)=>sum+amount(item.budget),0)-amount(savedPlan?.monthlySavings);
+    showToast('Payday logged · '+fmt(Math.max(0,unassigned))+' unassigned',()=>{state.ledger=state.ledger.filter(item=>item.id!==entry.id);mutate('Payday entry undone')});
+  }
+}
+function deleteTransaction(id){
+  const index=state.ledger.findIndex(item=>item.id===id);if(index<0)return;
+  const [removed]=state.ledger.splice(index,1);
+  markEdited(removed.date.slice(0,7));mutate('');
+  undoAction=()=>{state.ledger.push(removed);mutate('Transaction restored')};
+  showToast('Transaction deleted',undoAction);
+}
+function deleteGoal(id){
+  const index=state.goals.findIndex(goal=>goal.id===id);if(index<0)return;
+  const [removed]=state.goals.splice(index,1);
+  mutate('');
+  undoAction=()=>{state.goals.splice(index,0,removed);mutate('Goal restored')};
+  showToast('Goal deleted · savings entries are preserved',undoAction);
+}
+function deleteCategory(id){
+  const plan=ensurePlan(selection().month),index=plan.categories.findIndex(category=>category.id===id);if(index<0)return;
+  const [removed]=plan.categories.splice(index,1);mutate('');
+  undoAction=()=>{plan.categories.splice(index,0,removed);mutate('Category restored')};
+  showToast('Cost removed from this plan · history is preserved',undoAction);
+}
+function resolveConflict(choice){
+  const conflict=state.sync.conflict;if(!conflict)return;
+  if(choice==='remote'&&!conflict.state){showError('No cloud copy is available. You can recreate it with this device’s plan.');return}
+  const localSnapshot=businessState(state),localHistory=state.history;
+  if(choice==='local'){
+    if(conflict.state){
+      const remote=normalize(conflict.state);
+      snapshot('Other device version',businessState(remote));
+      state.sync.lastSyncedData=businessState(remote);
+    }else state.sync.lastSyncedData=null;
+    state.sync.revision=conflict.revision;state.sync.conflict=null;state.sync.pending=true;
+    persistLocal();setStatus('Keeping this device’s plan · syncing safely',true);scheduleSync();renderAll();
+  }else{
+    const remote=normalize(conflict.state);
+    const remoteHistory=Array.isArray(remote.history)?remote.history:[];
+    const snapshotEntry={id:uid(),createdAt:new Date().toISOString(),reason:'This device before choosing other version',fingerprint:hash(JSON.stringify(localSnapshot)),kind:'snapshot',data:localSnapshot};
+    const ids=new Set(remoteHistory.map(item=>item.id));
+    remote.history=[...remoteHistory,...localHistory.filter(item=>!ids.has(item.id)),snapshotEntry];
+    remote.sync={...remote.sync,revision:conflict.revision,pending:true,conflict:null,lastSyncedData:businessState(remote)};
+    state=remote;persistLocal();renderAll();scheduleSync();
+  }
+}
+function restoreSnapshot(id){
+  const item=state.history.find(entry=>entry.id===id);if(!item)return;
+  if(!window.confirm('Restore this version? The plan you are replacing will be saved as a new snapshot first.'))return;
+  const previousHistory=state.history;
+  snapshot('Before restore');
+  const replacement=normalize(item.data);
+  replacement.history=[...previousHistory];
+  replacement.sync={...state.sync,revision:state.sync.revision,pending:true,conflict:null,lastSyncedData:state.sync.lastSyncedData||null};
+  state=replacement;changed('Earlier version restored · previous version kept');scheduleSync();
+}
+function exportData(){
+  const payload={app:'My Money Plan',exportedAt:new Date().toISOString(),schemaVersion:SCHEMA,state};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),link=document.createElement('a');
+  link.href=url;link.download='my-money-plan-history-'+today()+'.json';link.click();URL.revokeObjectURL(url);
+  showToast('History exported as JSON');
+}
+function exportRecoveryCopy(){
+  if(!corruptCache)return;
+  const blob=new Blob([corruptCache],{type:'application/json'});
+  const url=URL.createObjectURL(blob),link=document.createElement('a');
+  link.href=url;link.download='my-money-plan-unreadable-backup-'+today()+'.json';link.click();URL.revokeObjectURL(url);
+  showToast('Untouched local data downloaded');
+  if(localUnreadable){
+    localUnreadable=false;state=blankState();localExists=false;
+    persistLocal();connect();
+  }
+}
+async function importData(file){
+  if(!file)return;
+  try{
+    const parsed=JSON.parse(await file.text()),incoming=normalize(parsed.state||parsed);
+    if(!window.confirm('Import this plan? Your current plan will be saved in history before the import.'))return;
+    snapshot('Before JSON import');
+    const oldHistory=state.history,newHistory=incoming.history||[];
+    const known=new Set(newHistory.map(item=>item.id));
+    incoming.history=[...newHistory,...oldHistory.filter(item=>!known.has(item.id))];
+    incoming.sync={...incoming.sync,revision:state.sync.revision,pending:true,conflict:null,lastSyncedData:state.sync.lastSyncedData||null};
+    state=incoming;persistLocal();renderAll();scheduleSync();showToast('Import loaded · syncing with conflict protection');
+  }catch(error){showError('Import was not applied: '+errorMessage(error)+' Your existing plan remains unchanged.')}
+}
+async function linkDevice(){
+  const key=$('linkKey').value.trim();
+  if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(key)){showError('Enter a valid recovery key.');return}
+  try{
+    const {response,payload}=await api('GET',undefined,key);
+    if(!response.ok||!payload.state)throw new Error(payload.error||'No plan was found for this recovery key.');
+    if(!window.confirm('Link to this cloud plan? Your current local plan will be kept in its history.'))return;
+    snapshot('Before linking another device');
+    const incoming=normalize(payload.state);
+    const previous=businessState(state),currentHistory=state.history;
+    incoming.history=[...(incoming.history||[]),...currentHistory,{id:uid(),createdAt:new Date().toISOString(),reason:'This device before linking',fingerprint:hash(JSON.stringify(previous)),data:previous}];
+    incoming.sync={...incoming.sync,revision:payload.revision,pending:true,conflict:null,lastSyncedData:businessState(incoming)};
+    localStorage.setItem(KEY+'-device',key);
+    state=incoming;persistLocal();renderAll();scheduleSync();showToast('Device linked to the existing plan');
+  }catch(error){showError('Could not link this device: '+errorMessage(error))}
+}
+function updatePlanField(field,value){
+  const plan=ensurePlan(selection().month);
+  plan[field]=amount(value);
+  markEdited(selection().month);
+  state.sync.pending=true;recordDailySnapshot();persistLocal();renderAll(true);scheduleSync();
+}
+function updateCategoryField(id,field,value){
+  const category=ensurePlan(selection().month).categories.find(item=>item.id===id);if(!category)return;
+  category[field]=field==='budget'?amount(value):value;
+  markEdited(selection().month);
+  state.sync.pending=true;recordDailySnapshot();persistLocal();renderAll(true);scheduleSync();
+}
+function renderPlanWizardField(event){
+  const target=event.target;
+  const plan=ensurePlan(selection().month);
+  if(target.id==='wizardPay')plan.monthlyPay=amount(target.value);
+  else if(target.id==='wizardSavings')plan.monthlySavings=amount(target.value);
+  else if(target.dataset.wizardBudget){const category=plan.categories.find(item=>item.id===target.dataset.wizardBudget);if(category)category.budget=amount(target.value)}
+  else if(target.id==='wizardGoalName'&&state.goals[0])state.goals[0].name=target.value;
+  else if(target.id==='wizardGoalTarget'&&state.goals[0])state.goals[0].target=amount(target.value);
+  markEdited(selection().month);
+  state.sync.pending=true;recordDailySnapshot();persistLocal();scheduleSync();
+}
+function saveWizardStep(event){
+  event.preventDefault();
+  const form=event.target,step=Number(form.dataset.wizardStep),plan=ensurePlan(selection().month);
+  if(step===0)plan.monthlyPay=amount($('wizardPay').value);
+  if(step===1)form.querySelectorAll('[data-wizard-budget]').forEach(input=>{const category=plan.categories.find(item=>item.id===input.dataset.wizardBudget);if(category)category.budget=amount(input.value)});
+  if(step===2){
+    plan.monthlySavings=amount($('wizardSavings').value);
+    const name=$('wizardGoalName').value.trim(),target=amount($('wizardGoalTarget').value);
+    if(name){if(state.goals[0]){state.goals[0].name=name;state.goals[0].target=target}else state.goals.push({id:uid(),name,target})}
+    state.settings.onboarding.complete=true;state.settings.onboarding.dismissed=false;
+  }else state.settings.onboarding.step=step+1;
+  mutate(step===2?'Your first plan is ready':'Setup saved · continue whenever you like');
+  if(step===2)selectTab('cash');
+}
+function skipWizard(){
+  const step=Number(state.settings.onboarding.step)||0;
+  state.settings.onboarding.step=Math.min(2,step+1);
+  state.settings.onboarding.dismissed=true;
+  mutate('Setup paused · you can resume it later');
+  selectTab('cash');
+}
+function addCategory(){
+  const plan=ensurePlan(selection().month);
+  plan.categories.push({id:uid(),name:'New cost',budget:0});
+  markEdited(selection().month);
+  mutate('Cost added to this plan');
+}
+function addGoal(event){
+  event.preventDefault();
+  const name=$('goalName').value.trim();
+  if(!name){$('goalName').setCustomValidity('Enter a goal name.');$('goalName').reportValidity();return}
+  state.goals.push({id:uid(),name,target:amount($('goalTarget').value)});
+  mutate('Savings goal added');
+}
+function periodNavigate(delta){
+  if(ui.mode==='month')ui.month=addMonths(ui.month,delta);
+  else ui.date=addDays(ui.date,delta);
+  if(ui.mode==='day')ui.month=ui.date.slice(0,7);
+  saveUI();renderAll();
+}
+function switchPeriodMode(){
+  if(ui.mode==='day'){ui.month=ui.date.slice(0,7);ui.mode='month'}
+  else{ui.date=ui.month+'-'+pad(Math.min(Number(ui.date.slice(-2)),Number(lastDay(ui.month).slice(-2))));ui.mode='day'}
+  saveUI();renderAll();
+}
+function selectTab(name){
+  if(!['cash','month','goals','setup'].includes(name))return;
+  tab=name;saveUI();renderTabs();
+}
+function setWeekReviewed(week){
+  if(!state.settings.reviewedWeeks.includes(week))state.settings.reviewedWeeks.push(week);
+  mutate('Weekly check-in saved');
+}
+function toggleNoSpend(date,marked){
+  const dates=state.settings.noSpendDates;
+  if(marked&&!dates.includes(date))dates.push(date);
+  if(!marked)state.settings.noSpendDates=dates.filter(value=>value!==date);
+  mutate(marked?'No-spend day marked':'No-spend mark removed');
+}
+function toggleRollover(){
+  const month=selection().month;
+  state.settings.rollover[month]=$('rolloverToggle').checked;
+  mutate('Rollover preference saved');
+}
+function toggleWeekly(){
+  state.settings.weeklyCheckin=$('weeklyToggle').checked;
+  mutate('Weekly check-in preference saved');
 }
 async function clearLocalCache(){
-  if(!window.confirm('Clear this browser’s cached plan? The Neon copy and device access key will be kept.'))return;
-  const button=$('clearCache');button.disabled=true;
+  if(!window.confirm('Clear this browser’s cached plan? The Neon plan and device recovery key remain.'))return;
+  if(state.sync.pending||state.sync.conflict){showError('Resolve or sync pending changes before clearing the local copy.');return}
+  if(!navigator.onLine){showError('Connect to Neon before clearing the local copy.');return}
   try{
-    if(!ref)throw new Error('Connect to Neon before clearing the cache safely.');
-    clearTimeout(timer);timer=null;
-    await cloudWrite;
-    await requestState('PUT',state);
+    const {response,payload}=await api('GET');
+    if(!response.ok)throw new Error(payload.error||'Neon could not confirm the saved plan.');
+    if(!payload.state||payload.revision!==state.sync.revision||fingerprintData(normalize(payload.state))!==fingerprintData(state))throw new Error('Neon has a different saved version. Review or sync it before clearing the local copy.');
     localStorage.removeItem(KEY);
-    setStatus(true,'Local cache cleared · Neon copy kept');
-  }catch(e){
-    setStatus(false,'Cache kept — unable to sync with Neon');
-    console.error('Unable to safely clear local cache:',e.message);
-  }finally{button.disabled=false}
+    showToast('Local plan cache cleared · Neon copy kept');
+  }catch(error){showError('Cache kept: '+errorMessage(error))}
 }
-$('clearCache').addEventListener('click',clearLocalCache);
-function save(){
-  try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}
-  updateCacheInfo();
-  if(!ref)return;
-  clearTimeout(timer);
-  const snapshot=JSON.stringify(state);
-  timer=setTimeout(()=>{
-    cloudWrite=cloudWrite.catch(()=>{}).then(async()=>{
-      try{await requestState('PUT',JSON.parse(snapshot));setStatus(true)}
-      catch(e){setStatus(false,'Cloud sync failed — saved on this device');console.error('Unable to sync money plan:',e.message)}
-    });
-  },500);
-}
-function commit(){save();render()}
-async function connect(){
-  try{
-    const result=await requestState('GET');
-    ref=true;
-    if(result.state){state=merge(result.state);render();try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}setStatus(true)}
-    else save();
-  }catch(e){ref=false;setStatus(false,'Neon unavailable — saved on this device');console.error('Unable to load money plan from Neon:',e.message)}
-}
-try{const s=localStorage.getItem(KEY);if(s)state=merge(JSON.parse(s))}catch(e){}
-
-/* ---------- tabs ---------- */
-const TABS=['cash','month','goals','setup'];
-let tab='cash';
-try{tab=localStorage.getItem(KEY+'-tab2')||'cash'}catch(e){}
-function showTab(t){
-  tab=TABS.includes(t)?t:'cash';
-  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)));
-  for(const p of TABS)$('p-'+p).hidden=p!==tab;
-  try{localStorage.setItem(KEY+'-tab2',tab)}catch(e){}
-}
-document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
-document.addEventListener('click',e=>{const g=e.target.closest('[data-goto]');if(g)showTab(g.dataset.goto)});
-
-/* ---------- month ---------- */
-let cur=today().slice(0,7);
-function shift(key,d){let [y,m]=key.split('-').map(Number);m+=d;while(m<1){m+=12;y--}while(m>12){m-=12;y++}return y+'-'+pad(m)}
-function monthData(k){if(!state.months[k])state.months[k]={spent:{}};if(!state.months[k].spent)state.months[k].spent={};return state.months[k]}
-function savedIn(k){return state.deposits.filter(d=>d.date&&d.date.slice(0,7)===k).reduce((a,d)=>a+num(d.amount),0)}
-function renderMonth(){
-  const [y,m]=cur.split('-').map(Number);
-  $('mTitle').textContent=MONTHS[m-1]+' '+y;
-  const md=state.months[cur]||{spent:{}};
-  const income=typeof md.income==='number'?md.income:state.income;
-  if(document.activeElement!==$('mIncome'))$('mIncome').value=income||'';
-  const planTotal=state.cats.reduce((a,c)=>a+num(c.plan),0);
-  const spent=state.cats.reduce((a,c)=>a+num(md.spent&&md.spent[c.id]),0);
-  const saved=savedIn(cur);
-  const left=income-spent-saved;
-  $('mStats').innerHTML=
-    `<div class="stat"><span class="label">Planned spending</span><b class="num">${fmt(planTotal)}</b></div>`+
-    `<div class="stat"><span class="label">Spent so far</span><b class="num">${fmt(spent)}</b></div>`+
-    `<div class="stat ${state.savePlan&&saved>=state.savePlan?'good':''}"><span class="label">Saved this month</span><b class="num">${fmt(saved)}</b><span class="note">Plan: ${fmt(state.savePlan)}</span></div>`+
-    `<div class="stat ${left<0?'bad':'good'}"><span class="label">Money left</span><b class="num">${fmt(left)}</b></div>`;
-  if(!state.cats.length){$('mRows').innerHTML=`<div class="empty"><p class="note">No costs set up yet.</p><button class="btn" data-goto="setup">Go to Setup</button></div>`;return}
-  let h=`<div class="row head"><span class="label">Item</span><span class="label" style="text-align:right">Spent</span></div>`;
-  for(const c of state.cats){
-    const s=num(md.spent&&md.spent[c.id]),p=num(c.plan);
-    const pct=p?Math.min(100,s/p*100):(s?100:0);
-    const info=p?(s>p?`${fmt(s-p)} over plan of ${fmt(p)}`:`${fmt(p-s)} left of ${fmt(p)}`):'No plan set';
-    h+=`<div class="row"><div class="name"><span>${esc(c.name)}</span><small>${info}</small><div class="bar"><i class="${p&&s>p?'over':''}" style="width:${pct}%"></i></div></div>`+
-       `<input class="amt" type="number" inputmode="numeric" min="0" id="spent-${esc(c.id)}" data-spent="${esc(c.id)}" value="${s||''}" placeholder="0" aria-label="Spent on ${esc(c.name)}"></div>`;
-  }
-  $('mRows').innerHTML=h;
-}
-$('prevM').onclick=()=>{cur=shift(cur,-1);renderMonth()};
-$('nextM').onclick=()=>{cur=shift(cur,1);renderMonth()};
-$('mIncome').addEventListener('change',e=>{monthData(cur).income=num(e.target.value);commit()});
-$('mRows').addEventListener('change',e=>{const id=e.target.dataset.spent;if(id){monthData(cur).spent[id]=num(e.target.value);commit()}});
-
-/* ---------- goals ---------- */
-function goalSaved(id){return state.deposits.filter(d=>d.goal===id).reduce((a,d)=>a+num(d.amount),0)}
-function renderGoals(){
-  const total=state.deposits.reduce((a,d)=>a+num(d.amount),0);
-  const targets=state.goals.reduce((a,g)=>a+num(g.target),0);
-  $('gStats').innerHTML=
-    `<div class="stat good"><span class="label">Total saved</span><b class="num">${fmt(total)}</b></div>`+
-    `<div class="stat"><span class="label">Saving each month</span><b class="num">${fmt(state.savePlan)}</b><span class="note">${targets?fmt(Math.max(0,targets-total))+' to go on all goals':'Set goal targets below'}</span></div>`;
-  const sel=$('depGoal'),prev=sel.value;
-  sel.innerHTML=state.goals.map(g=>`<option value="${esc(g.id)}">${esc(g.name)}</option>`).join('');
-  if(state.goals.some(g=>g.id===prev))sel.value=prev;
-  $('gList').innerHTML=state.goals.length?state.goals.map(g=>{
-    const s=goalSaved(g.id),t=num(g.target),pct=t?Math.min(100,s/t*100):0;
-    const rest=Math.max(0,t-s);
-    const eta=!t?'Set a target':rest===0?'Reached':state.savePlan?`about ${Math.ceil(rest/state.savePlan)} months at your monthly savings`:`${fmt(rest)} to go`;
-    return `<div class="goal"><div class="g-top"><input type="text" maxlength="40" id="gname-${esc(g.id)}" data-gname="${esc(g.id)}" value="${esc(g.name)}" aria-label="Goal name">`+
-      `<input class="amt" type="number" inputmode="numeric" min="0" id="gtarget-${esc(g.id)}" data-gtarget="${esc(g.id)}" value="${t||''}" placeholder="Target" aria-label="Target for ${esc(g.name)}">`+
-      `<button class="x" type="button" data-gdel="${esc(g.id)}" aria-label="Remove ${esc(g.name)}">×</button></div>`+
-      `<div class="bar"><i style="width:${pct}%"></i></div>`+
-      `<div class="g-foot"><span class="num">${fmt(s)} saved${t?' · '+Math.floor(pct)+'%':''}</span><span>${eta}</span></div></div>`;
-  }).join(''):`<p class="note">No goals yet. Add one below.</p>`;
-  const deps=[...state.deposits].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
-  $('depLog').innerHTML=deps.length?deps.map(d=>{
-    const g=state.goals.find(g=>g.id===d.goal);
-    return `<li><span><b class="num">${fmt(d.amount)}</b> <span class="note" style="display:inline">→ ${esc(g?g.name:'Removed goal')} · ${esc(d.date||'')}</span></span><button class="x" data-del-dep="${esc(d.id)}" aria-label="Remove">×</button></li>`;
-  }).join(''):`<li class="note">Nothing saved yet. Each time you put money aside, add it above.</li>`;
-}
-$('gList').addEventListener('change',e=>{
-  const t=e.target;
-  if(t.dataset.gname){const g=state.goals.find(g=>g.id===t.dataset.gname);if(g&&t.value.trim())g.name=t.value.trim()}
-  else if(t.dataset.gtarget){const g=state.goals.find(g=>g.id===t.dataset.gtarget);if(g)g.target=num(t.value)}
-  commit();
-});
-$('gList').addEventListener('click',e=>{
-  const id=e.target.dataset.gdel;if(!id)return;
-  if(state.deposits.some(d=>d.goal===id)&&!e.target.dataset.sure){e.target.dataset.sure='1';e.target.textContent='Remove?';e.target.style.fontSize='13px';return}
-  state.goals=state.goals.filter(g=>g.id!==id);commit();
-});
-$('goalForm').addEventListener('submit',e=>{
-  e.preventDefault();const n=$('goalName').value.trim();if(!n)return;
-  state.goals.push({id:uid(),name:n,target:num($('goalTarget').value)});
-  $('goalName').value='';$('goalTarget').value='';commit();
-});
-$('depForm').addEventListener('submit',e=>{
-  e.preventDefault();const a=num($('depAmt').value);if(!a||!$('depGoal').value)return;
-  state.deposits.push({id:uid(),amount:a,goal:$('depGoal').value,date:$('depDate').value||today()});
-  $('depAmt').value='';commit();
-});
-$('depLog').addEventListener('click',e=>{const id=e.target.dataset.delDep;if(id){state.deposits=state.deposits.filter(d=>d.id!==id);commit()}});
-
-/* ---------- cash ---------- */
-function inclusiveDays(from,to){
-  if(!from||!to||to<from)return 0;
-  const [fromYear,fromMonth,fromDay]=from.split('-').map(Number);
-  const [toYear,toMonth,toDay]=to.split('-').map(Number);
-  return Math.floor((Date.UTC(toYear,toMonth-1,toDay)-Date.UTC(fromYear,fromMonth-1,fromDay))/86400000)+1;
-}
-function dayList(from,to){
-  const count=inclusiveDays(from,to),out=[];
-  if(!count)return out;
-  const first=new Date(from+'T00:00:00'),last=new Date(to+'T00:00:00');
-  if(count>92){
-    const now=new Date(today()+'T00:00:00');
-    if(now<first){last.setDate(first.getDate()+91)}
-    else{
-      const end=now<last?now:last;
-      last.setTime(end.getTime());
-      first.setTime(end.getTime());
-      first.setDate(first.getDate()-91);
-      const start=new Date(from+'T00:00:00');
-      if(first<start)first.setTime(start.getTime());
+function navigateQuick(type,payday=false){openEntry(type,null,payday)}
+function bindEvents(){
+  document.querySelectorAll('[data-tab]').forEach(button=>button.addEventListener('click',()=>selectTab(button.dataset.tab)));
+  document.querySelector('.tabs').addEventListener('keydown',event=>{
+    if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
+    event.preventDefault();
+    const buttons=[...document.querySelectorAll('[role=tab]')],current=buttons.indexOf(document.activeElement);
+    const next=event.key==='Home'?0:event.key==='End'?buttons.length-1:(current+(event.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length;
+    buttons[next].focus();selectTab(buttons[next].dataset.tab);
+  });
+  $('periodPrev').addEventListener('click',()=>periodNavigate(-1));
+  $('periodNext').addEventListener('click',()=>periodNavigate(1));
+  $('periodMode').addEventListener('click',switchPeriodMode);
+  $('periodDate').addEventListener('change',event=>{ui.date=event.target.value;ui.month=ui.date.slice(0,7);saveUI();renderAll()});
+  $('periodMonth').addEventListener('change',event=>{ui.month=event.target.value;ui.date=ui.month+'-01';saveUI();renderAll()});
+  $('goToday').addEventListener('click',()=>{ui.date=today();ui.month=monthNow();ui.mode='day';saveUI();renderAll()});
+  $('returnToday').addEventListener('click',()=>$('goToday').click());
+  $('entryForm').addEventListener('submit',saveEntry);
+  $('closeEntry').addEventListener('click',()=>$('entryDialog').close());
+  $('entryTypes').addEventListener('click',event=>{const button=event.target.closest('[data-entry-type]');if(!button)return;entryType=button.dataset.entryType;renderEntryControls(state.ledger.find(item=>item.id===editingId)||null)});
+  $('categoryChips').addEventListener('click',event=>{const button=event.target.closest('[data-category]');if(!button)return;selectedCategory=button.dataset.category;renderEntryControls(state.ledger.find(item=>item.id===editingId)||null)});
+  $('entryAmount').addEventListener('input',event=>{const suggestion=suggestCategory(parseQuick(event.target.value).note);if(suggestion){selectedCategory=suggestion;renderEntryControls(state.ledger.find(item=>item.id===editingId)||null)}});
+  $('parseMpesa').addEventListener('click',()=>{
+    const parsed=parseMpesa($('mpesaPaste').value);
+    if(parsed.error){$('mpesaResult').textContent=parsed.error;return}
+    entryType=parsed.type;selectedCategory=entryType==='income'?'Unexpected income':suggestCategory(parsed.note)||selectedCategory;
+    $('entryAmount').value=String(parsed.amount);if(parsed.date)$('entryDate').value=parsed.date;if(parsed.note)$('entryNote').value=parsed.note;
+    $('mpesaResult').textContent='Prefilled for review. Check it, then choose Add expense to save.';
+    renderEntryControls();
+  });
+  $('undoButton').addEventListener('click',()=>{if(!undoAction)return;const action=undoAction;undoAction=null;$('toast').hidden=true;action()});
+  document.body.addEventListener('click',event=>{
+    const button=event.target.closest('button');
+    if(!button)return;
+    if(button.dataset.quick){navigateQuick(button.dataset.quick,button.dataset.payday==='true');return}
+    if(button.dataset.resumeSetup!==undefined||button.dataset.resumeWizard!==undefined){state.settings.onboarding.dismissed=false;selectTab('setup');changed('Setup resumed');return}
+    if(button.dataset.allocateSavings!==undefined){
+      openEntry('saving');
+      const current=selection(),currentPlan=planFor(current.month);
+      const unassigned=incomeReceivedThrough(current.month,current.date)-(currentPlan?.categories||[]).reduce((sum,item)=>sum+amount(item.budget),0)-amount(currentPlan?.monthlySavings);
+      if(unassigned>0)$('entryAmount').value=String(Math.round(unassigned));
+      return;
     }
-  }
-  for(let day=first;day<=last&&out.length<92;day.setDate(day.getDate()+1))out.push(ymd(day));
-  return out;
+    if(button.dataset.editTx){const item=state.ledger.find(tx=>tx.id===button.dataset.editTx);if(item)openEntry(item.type,item);return}
+    if(button.dataset.deleteTx){deleteTransaction(button.dataset.deleteTx);return}
+    if(button.dataset.deleteGoal){deleteGoal(button.dataset.deleteGoal);return}
+    if(button.dataset.deleteCategory){deleteCategory(button.dataset.deleteCategory);return}
+    if(button.dataset.addCategory!==undefined){addCategory();return}
+    if(button.dataset.markNoSpend){toggleNoSpend(button.dataset.markNoSpend,true);return}
+    if(button.dataset.unmarkNoSpend){toggleNoSpend(button.dataset.unmarkNoSpend,false);return}
+    if(button.dataset.reviewWeek){setWeekReviewed(button.dataset.reviewWeek);return}
+    if(button.dataset.conflictChoice){resolveConflict(button.dataset.conflictChoice);return}
+    if(button.dataset.restore){restoreSnapshot(button.dataset.restore);return}
+  });
+  $('setupView').addEventListener('input',event=>{
+    const target=event.target;
+    if(target.id==='planPay'){updatePlanField('monthlyPay',target.value);return}
+    if(target.id==='planSavings'){updatePlanField('monthlySavings',target.value);return}
+    if(target.dataset.planName){updateCategoryField(target.dataset.planName,'name',target.value);return}
+    if(target.dataset.planBudget){updateCategoryField(target.dataset.planBudget,'budget',target.value);return}
+    if(target.dataset.goalName||target.dataset.goalTarget){
+      const goal=state.goals.find(item=>item.id===(target.dataset.goalName||target.dataset.goalTarget));if(!goal)return;
+      if(target.dataset.goalName)goal.name=target.value;
+      if(target.dataset.goalTarget)goal.target=amount(target.value);
+      state.sync.pending=true;recordDailySnapshot();persistLocal();scheduleSync();renderAll(true);return;
+    }
+    if(target.closest('.wizard-form'))renderPlanWizardField(event);
+  });
+  $('setupView').addEventListener('submit',event=>{
+    if(event.target.matches('.wizard-form'))saveWizardStep(event);
+    else if(event.target.id==='goalForm')addGoal(event);
+  });
+  $('setupView').addEventListener('click',event=>{
+    const button=event.target.closest('button');
+    if(!button)return;
+    if(button.hasAttribute('data-skip-wizard'))skipWizard();
+  });
+  $('monthView').addEventListener('change',event=>{
+    if(event.target.id==='rolloverToggle')toggleRollover();
+    if(event.target.id==='weeklyToggle')toggleWeekly();
+  });
+  $('goalsView').addEventListener('submit',event=>{if(event.target.id==='goalForm')addGoal(event)});
+  $('setupView').addEventListener('click',event=>{
+    if(event.target.id==='chooseImport')$('importFile').click();
+    if(event.target.id==='downloadRecovery')exportRecoveryCopy();
+    if(event.target.id==='exportHistory')exportData();
+    if(event.target.id==='revealKey'){
+      const input=$('recoveryKey');input.value=deviceKey();input.focus();input.select();
+      showToast('Keep this recovery key private · it grants access to your plan');
+    }
+    if(event.target.id==='copyKey'){
+      const input=$('recoveryKey');if(!input.value)input.value=deviceKey();
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(input.value).then(()=>showToast('Recovery key copied')).catch(()=>{input.focus();input.select();showToast('Select and copy the recovery key manually')});
+      else{input.focus();input.select();showToast('Select and copy the recovery key manually')}
+    }
+    if(event.target.id==='linkDevice')linkDevice();
+    if(event.target.id==='clearCache')clearLocalCache();
+  });
+  $('setupView').addEventListener('change',event=>{
+    if(event.target.id==='importFile')importData(event.target.files[0]);
+  });
+  window.addEventListener('online',()=>{setStatus('Back online · syncing saved changes',true);scheduleSync()});
+  window.addEventListener('offline',()=>setStatus('Offline · changes saved on this device',true));
+  window.addEventListener('pagehide',()=>{if(state.sync.pending)persistLocal()});
 }
-function renderCash(){
-  const c=state.cash;
-  c.incomeLog=c.incomeLog||[];
-  for(const [id,value] of [['cStart',c.start],['cDaily',c.daily],['cFrom',c.from],['cTo',c.to]]){
-    if(document.activeElement!==$(id))$(id).value=value||'';
+function loadLocal(){
+  try{
+    const raw=localStorage.getItem(KEY);
+    if(raw){localExists=true;state=normalize(JSON.parse(raw));if(state.schemaVersion!==SCHEMA){state.sync.pending=true}}
+    else{state=blankState();localExists=false}
+  }catch(error){
+    try{
+      corruptCache=localStorage.getItem(KEY)||'';
+      if(corruptCache)localStorage.setItem(KEY+'-unreadable-backup',corruptCache);
+      loadError='Saved local data could not be read: '+errorMessage(error)+' An untouched recovery copy is available in Setup.';
+    }catch(copyError){
+      localUnreadable=true;
+      loadError='Saved local data could not be read, and a recovery copy could not be created: '+errorMessage(copyError)+'. No local or cloud writes will be made.';
+    }
+    state=blankState();localExists=false;
   }
-  const days=dayList(c.from,c.to);
-  if(!days.length){
-    $('cashBody').innerHTML=`<div class="card wide empty"><p class="eyebrow">Start your cash tracker</p><p class="note">Choose a start and end date above. Then enter your opening cash, log spending, and record any extra money you receive to see your balance and estimated runway.</p></div>`;
-    return;
-  }
-
-  const now=today();
-  const asOf=now<c.from?c.from:now>c.to?c.to:now;
-  const inPeriod=date=>date&&date>=c.from&&date<=asOf;
-  const expenses=c.log.filter(item=>inPeriod(item.date));
-  const incomes=c.incomeLog.filter(item=>inPeriod(item.date));
-  const spent=expenses.reduce((total,item)=>total+num(item.amount),0);
-  const added=incomes.reduce((total,item)=>total+num(item.amount),0);
-  const balance=num(c.start)+added-spent;
-  const spentToday=expenses.filter(item=>item.date===now).reduce((total,item)=>total+num(item.amount),0);
-  const daysRemaining=now<c.from?inclusiveDays(c.from,c.to):now>c.to?0:inclusiveDays(now,c.to);
-  const safePerDay=daysRemaining?Math.max(0,Math.floor(balance/daysRemaining)):0;
-  const elapsedDays=Math.max(1,inclusiveDays(c.from,asOf));
-  const averagePerDay=Math.round(spent/elapsedDays);
-  const runwayDays=averagePerDay?Math.floor(Math.max(0,balance)/averagePerDay):null;
-  const atLimit=c.daily?balance-daysRemaining*c.daily:null;
-  const endLabel=new Date(c.to+'T00:00:00').toLocaleDateString('en-KE',{day:'numeric',month:'short'});
-  const runwayLabel=runwayDays===null?'Add spending to estimate':runwayDays===0?'Less than one day':'About '+runwayDays+' days';
-
-  let message='';
-  if(balance<0)message=`<p class="warnbox">You have spent ${fmt(-balance)} more than the cash recorded for this period. Add any missing income or review your spending log.</p>`;
-  else if(atLimit!==null&&atLimit<0)message=`<p class="warnbox">At ${fmt(c.daily)} a day, you may run short before ${endLabel}. Your safe daily amount is ${fmt(safePerDay)}.</p>`;
-  else if(c.daily&&daysRemaining)message=`<p class="okbox">On track: spending ${fmt(c.daily)} a day leaves about ${fmt(atLimit)} by ${endLabel}.</p>`;
-  else if(now>c.to)message=`<p class="okbox">This tracking period ended with ${fmt(balance)} remaining.</p>`;
-
-  const strip=days.map(date=>{
-    const daySpent=c.log.filter(item=>item.date===date).reduce((total,item)=>total+num(item.amount),0);
-    const dayIncome=c.incomeLog.filter(item=>item.date===date).reduce((total,item)=>total+num(item.amount),0);
-    const weekday=new Date(date+'T00:00:00').toLocaleDateString('en-KE',{weekday:'short'});
-    const classes=(c.daily&&daySpent?(daySpent>c.daily?'over':'ok'):'')+(date===now?' today':'');
-    return `<div class="day ${classes}"><span>${weekday} ${Number(date.slice(-2))}</span><b>Spent ${daySpent?daySpent.toLocaleString('en-KE'):'—'}</b>${dayIncome?`<small>+${dayIncome.toLocaleString('en-KE')} in</small>`:''}</div>`;
-  }).join('');
-
-  const expenseLog=[...c.log].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
-  const incomeLog=[...c.incomeLog].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
-  const keepExpenseAmount=document.activeElement===$('cashAmt')?$('cashAmt').value:'';
-  const keepExpenseNote=document.activeElement===$('cashNote')?$('cashNote').value:'';
-  const keepIncomeAmount=document.activeElement===$('incomeAmt')?$('incomeAmt').value:'';
-  const keepIncomeNote=document.activeElement===$('incomeNote')?$('incomeNote').value:'';
-  const defaultDate=now<c.from?c.from:now>c.to?c.to:now;
-
-  $('cashBody').innerHTML=
-   `<div class="card wide balance-card">
-      <div class="balance-head">
-        <div><span class="label">Cash available now</span><div class="big num">${fmt(balance)}</div><p class="note">${fmt(c.start)} opening cash + ${fmt(added)} added − ${fmt(spent)} spent</p></div>
-        <div class="runway"><span class="label">Estimated runway</span><strong>${runwayLabel}</strong><span>Average spending: ${fmt(averagePerDay)} per day · estimate only</span></div>
-      </div>
-      <div class="stats">
-        <div class="stat"><span class="label">Opening cash</span><b class="num">${fmt(c.start)}</b></div>
-        <div class="stat good"><span class="label">Extra income</span><b class="num">${fmt(added)}</b></div>
-        <div class="stat"><span class="label">Spent so far</span><b class="num">${fmt(spent)}</b></div>
-        <div class="stat"><span class="label">Spent today</span><b class="num">${fmt(spentToday)}</b></div>
-        <div class="stat"><span class="label">Safe daily budget</span><b class="num">${daysRemaining?fmt(safePerDay):'—'}</b></div>
-        <div class="stat"><span class="label">Days left in period</span><b class="num">${daysRemaining}</b></div>
-      </div>${message}
-    </div>
-    <div class="card">
-      <div class="card-title"><span class="eyebrow">Daily activity</span><h2>Money in and out</h2><p class="note">See spending and extra cash by date.</p></div>
-      <div class="days">${strip}</div>${inclusiveDays(c.from,c.to)>92?`<p class="note">Showing up to 92 days from this tracking period.</p>`:''}${c.daily?`<p class="note">Green: within your daily target. Orange: over it.</p>`:''}
-    </div>
-    <div class="card wide activity-card">
-      <div class="activity-grid">
-        <section class="activity-section">
-          <div class="activity-heading"><div><h3>Log spending</h3><p>Keep expenses separate from money received.</p></div></div>
-          <form class="form" id="cashForm">
-            <label>Amount (KSh)<input class="amt" id="cashAmt" type="number" inputmode="numeric" min="1" required value="${esc(keepExpenseAmount)}"></label>
-            <label>Date<input id="cashDate" type="date" min="${esc(c.from)}" max="${esc(defaultDate)}" required value="${esc(defaultDate)}"></label>
-            <label class="full">What for (optional)<input id="cashNote" type="text" maxlength="60" value="${esc(keepExpenseNote)}"></label>
-            <button class="btn full" type="submit">Add spending</button>
-          </form>
-          <ul class="log activity-list">${expenseLog.length?expenseLog.map(item=>`<li><span><b class="num">${fmt(item.amount)}</b> <span class="note" style="display:inline">${esc(item.date)}${item.note?' · '+esc(item.note):''}</span></span><button class="x" type="button" data-del-cash="${esc(item.id)}" aria-label="Remove spending entry">×</button></li>`).join(''):`<li class="note">No spending logged yet.</li>`}</ul>
-        </section>
-        <section class="activity-section">
-          <div class="activity-heading"><div><h3>Add unexpected income</h3><p>Record money received outside your opening cash.</p></div></div>
-          <form class="form" id="incomeForm">
-            <label>Amount (KSh)<input class="amt" id="incomeAmt" type="number" inputmode="numeric" min="1" required value="${esc(keepIncomeAmount)}"></label>
-            <label>Date<input id="incomeDate" type="date" min="${esc(c.from)}" max="${esc(defaultDate)}" required value="${esc(defaultDate)}"></label>
-            <label class="full">Source (optional)<input id="incomeNote" type="text" maxlength="60" placeholder="e.g. refund, side work" value="${esc(keepIncomeNote)}"></label>
-            <button class="btn full" type="submit">Add income to cash</button>
-          </form>
-          <ul class="log activity-list">${incomeLog.length?incomeLog.map(item=>`<li><span><b class="num">${fmt(item.amount)}</b> <span class="note" style="display:inline">${esc(item.date)}${item.note?' · '+esc(item.note):''}</span></span><button class="x" type="button" data-del-income="${esc(item.id)}" aria-label="Remove income entry">×</button></li>`).join(''):`<li class="note">No additional income yet.</li>`}</ul>
-        </section>
-      </div>
-    </div>`;
 }
-$('cashSet').addEventListener('change',()=>{
-  Object.assign(state.cash,{start:num($('cStart').value),daily:num($('cDaily').value),from:$('cFrom').value,to:$('cTo').value});commit();
-});
-$('cashBody').addEventListener('submit',e=>{
-  if(e.target.id==='cashForm'){
-    e.preventDefault();
-    const amount=num($('cashAmt').value);if(!amount)return;
-    state.cash.log.push({id:uid(),amount,date:$('cashDate').value||today(),note:$('cashNote').value.trim().slice(0,60)});
-    commit();
-  }else if(e.target.id==='incomeForm'){
-    e.preventDefault();
-    const amount=num($('incomeAmt').value);if(!amount)return;
-    state.cash.incomeLog.push({id:uid(),amount,date:$('incomeDate').value||today(),note:$('incomeNote').value.trim().slice(0,60)});
-    commit();
-  }
-});
-$('cashBody').addEventListener('click',e=>{
-  const expense=e.target.closest('[data-del-cash]'),income=e.target.closest('[data-del-income]');
-  if(expense){state.cash.log=state.cash.log.filter(item=>item.id!==expense.dataset.delCash);commit()}
-  else if(income){state.cash.incomeLog=state.cash.incomeLog.filter(item=>item.id!==income.dataset.delIncome);commit()}
-});
-
-/* ---------- setup ---------- */
-function renderSetup(){
-  if(document.activeElement!==$('sIncome'))$('sIncome').value=state.income||'';
-  if(document.activeElement!==$('sSave'))$('sSave').value=state.savePlan||'';
-  $('sCats').innerHTML=state.cats.length?state.cats.map(c=>
-    `<div class="edit"><input type="text" maxlength="40" id="cname-${esc(c.id)}" data-cname="${esc(c.id)}" value="${esc(c.name)}" aria-label="Cost name">`+
-    `<input class="amt" type="number" inputmode="numeric" min="0" id="cplan-${esc(c.id)}" data-cplan="${esc(c.id)}" value="${num(c.plan)||''}" placeholder="0" aria-label="Plan for ${esc(c.name)}">`+
-    `<button class="x" type="button" data-cdel="${esc(c.id)}" aria-label="Remove ${esc(c.name)}">×</button></div>`).join(''):`<p class="note">No costs yet.</p>`;
-  const planTotal=state.cats.reduce((a,c)=>a+num(c.plan),0);
-  const gap=state.income-planTotal-state.savePlan;
-  $('sCheck').innerHTML=!state.income?`<p class="note">Enter your monthly pay above to check the plan adds up.</p>`:
-    gap===0?`<p class="okbox">Costs ${fmt(planTotal)} + savings ${fmt(state.savePlan)} = your pay. Every shilling has a job.</p>`:
-    gap>0?`<p class="okbox">Costs ${fmt(planTotal)} + savings ${fmt(state.savePlan)}. ${fmt(gap)} of your pay has no job yet; consider adding it to savings.</p>`:
-    `<p class="warnbox">Costs ${fmt(planTotal)} + savings ${fmt(state.savePlan)} is ${fmt(-gap)} more than your pay. Cut a cost or lower savings.</p>`;
+function init(){
+  tabFromLegacy();
+  loadLocal();
+  bindEvents();
+  renderAll();
+  if(loadError)showError(loadError);
+  if(!localExists&&navigator.onLine)setStatus('Connecting to Neon');
+  connect();
 }
-$('sIncome').addEventListener('change',e=>{state.income=num(e.target.value);commit()});
-$('sSave').addEventListener('change',e=>{state.savePlan=num(e.target.value);commit()});
-$('sCats').addEventListener('change',e=>{
-  const t=e.target;
-  if(t.dataset.cname){const c=state.cats.find(c=>c.id===t.dataset.cname);if(c&&t.value.trim())c.name=t.value.trim()}
-  else if(t.dataset.cplan){const c=state.cats.find(c=>c.id===t.dataset.cplan);if(c)c.plan=num(t.value)}
-  commit();
-});
-$('sCats').addEventListener('click',e=>{const id=e.target.dataset.cdel;if(id){state.cats=state.cats.filter(c=>c.id!==id);commit()}});
-$('addCat').addEventListener('click',()=>{const id=uid();state.cats.push({id,name:'New cost',plan:0});commit();const el=$('cname-'+id);if(el){el.focus();el.select()}});
-
-function render(){renderMonth();renderGoals();renderCash();renderSetup();updateCacheInfo()}
-$('depDate').value=today();
-showTab(tab);
-render();
-connect();
+init();
 })();
+
 </script>
 
 </body></html>

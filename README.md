@@ -1,33 +1,58 @@
 # My Money Plan
 
-Responsive personal budget planner. The static page is served from `index.html`; its `/api/state` endpoint stores plans in the Portfolio's Neon Postgres project.
+A responsive, offline-first personal budget planner for KSh. The complete app UI and client logic live in one `index.html`; `/api/state` stores one revision-checked JSON state per device in the existing Neon Postgres project.
+
+## What changed
+
+- Today, Month, Goals, and Setup are views over one dated ledger of expenses, income, and savings.
+- Safe-to-spend, monthly progress, balances, runway, and goal progress are derived from ledger entries for the selected date or month.
+- Plans have an effective month. Editing a closed month creates or updates that month's plan without changing later versions.
+- Quick add supports backdating, one-line entries such as `lunch 280`, editable transactions, and Undo after deletes.
+- Past periods remain viewable offline. Daily snapshots, before-sync change records, JSON import/export, restore, and a private recovery key support recovery.
+- Neon writes use an `updated_at` revision check. A stale write returns a conflict rather than overwriting another device's changes.
+
+## Existing-data migration
+
+The client migrates the former v1/v2 local or Neon JSON state to schema v3 before saving it. It keeps an untouched snapshot of the original state in history and maps:
+
+- opening cash to a dated opening-balance income entry;
+- Cash Now expense and income logs to ledger transactions;
+- savings deposits to saving transactions;
+- monthly category totals to month-end “month total” expenses, since their original transaction dates were not recorded;
+- recorded monthly income to a dated income entry.
+
+The old global plan did not have an effective date, so it starts in the month the migration first runs. This avoids inventing earlier plan history. Missing transaction dates are assigned the first day of the migration month and labeled as estimated. Review imported totals before relying on them; the old Cash log had no category link to reconcile with Month's manual totals.
+
+The database schema is unchanged; schema versioning is stored in the JSON state. Request bodies are limited to 4 MB. If a cloud sync is rejected, the app keeps the pending local copy and shows the reason; export a backup before taking any recovery action.
 
 ## Local development
 
 1. Use Node.js 20.6 or newer.
-2. Keep the private `.env.local` file in this folder with the pooled `DATABASE_URL` and direct `DATABASE_URL_UNPOOLED`.
+2. Keep the private `.env.local` file in this folder with pooled `DATABASE_URL` and direct `DATABASE_URL_UNPOOLED`.
 3. Run `npm install`.
-4. Run `npm run db:migrate` once for the Neon database/branch you want to use.
+4. Run `npm run db:migrate` once for a new Neon database/branch. The configured database already has the required table.
 5. Run `npm start` and open <http://127.0.0.1:3000>.
 
-The migration has already been applied to the Neon database configured in the local `.env.local`.
+## Deploy to Vercel
 
-## Deploy from GitHub to Vercel
+1. Import `KeithTesh/plans` with the repository root as the project root and the **Other** framework preset. No build command or output directory is needed.
+2. In Vercel Project Settings → Environment Variables, set server-only `DATABASE_URL` for Production and Preview to the pooled connection string for the same Neon project/branch.
+3. Deploy. Vercel serves `index.html` and runs `api/state.mjs`; pushes to the connected GitHub branch trigger deployments.
 
-1. Import `KeithTesh/plans` as a new Vercel project. Keep the repository root as the project root and use the **Other** framework preset; no build command or output directory is required.
-2. In Vercel Project Settings → Environment Variables, add `DATABASE_URL` for Production and Preview. Use the pooled connection string for the same Neon project/branch. Keep it server-only; do not prefix it with `NEXT_PUBLIC_`.
-3. Deploy. Vercel serves `index.html` and runs `api/state.mjs` as a Node.js Function. Pushing later commits to the connected GitHub branch triggers deployments.
+For a different Neon branch or project, run `npm run db:migrate` locally against that target first. Do not run migrations as part of the Vercel build. `.env.local` is ignored by Git; the Portfolio's other credentials are not copied.
 
-For a different Neon branch or project, run `npm run db:migrate` locally against that target before deploying. Do not run schema migrations as part of the Vercel build.
+## Data, sync, and recovery
 
-`.env.local` is ignored by Git. The app uses the pooled `DATABASE_URL`; migrations use the direct `DATABASE_URL_UNPOOLED`. The Portfolio's other credentials are not copied.
+Each browser stores a random device recovery key and local cache. The key is a bearer credential for that plan: keep it private and use Setup → **Link this device** to access the same plan on another device. No account login is provided.
 
-## Data and access
+Changes save locally first and sync when connected. Conflicts preserve both copies until one is selected in Setup. Setup also provides **Export all history (JSON)**, import, restore, and **Clear local plan cache**; clearing checks the saved Neon revision and leaves the device key and cloud copy in place.
 
-Each browser gets a random device token stored in its local storage. Plans sync to Neon for that browser, but there is no sign-in or cross-device recovery; clearing browser storage loses access to that device's saved plan. The API requires the token to read or update that browser's data. Add user authentication before sharing access to one plan across devices or users.
+## Manual acceptance checklist
 
-## Cash flow and cache
+- **Stage 1 — safety:** Load an existing v1/v2 local fixture; check every original value appears in the preserved snapshot and migrated ledger. Test malformed import, sync conflict, delete → Undo, export, and restore → restore the “Before restore” snapshot.
+- **Stage 2 — ledger:** Add `lunch 280`, unexpected income, and savings. Confirm each updates Today, Month, cash balance, and Goals once; edit and delete an entry.
+- **Stage 3 — time travel:** Backdate an entry into a closed month and verify totals. Change that month's plan and confirm adjacent months remain unchanged. Browse a past date while offline.
+- **Stage 4 — setup and rhythm:** Complete, pause, and resume the three setup steps; confirm completion returns to Today. Log payday and check received/unassigned amounts, month-end summary, and rollover.
+- **Stage 5 — Kenya and polish:** Paste both an outgoing and incoming M-Pesa message; verify the prefill and category/date before saving. Check tab arrow-key navigation, visible focus, and 44px controls at narrow mobile and wide desktop sizes.
 
-Cash Now tracks opening cash, expenses, and unexpected income separately for the selected date range. It summarizes daily cash flow, remaining balance, a safe daily budget, and estimated runway based on average spending so far. The daily view is limited to 92 dates at a time for readability.
-
-Setup's **Clear local cache** action first syncs the latest plan to Neon, then removes only the cached plan from that browser. The device token and Neon copy remain, so the page can restore the plan on its next load.
+Use an isolated browser profile and a mocked `/api/state` for acceptance tests; do not write synthetic test data to the real Neon plan.
