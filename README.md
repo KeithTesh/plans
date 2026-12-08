@@ -1,15 +1,27 @@
 # My Money Plan
 
-The page is served by a small local Node.js API. The API keeps the Neon connection string on the server and syncs each browser's plan to the `money_plan_state` table in the Neon project used by the Portfolio.
+Responsive personal budget planner. The static page is served from `index.html`; its `/api/state` endpoint stores plans in the Portfolio's Neon Postgres project.
 
-## Run locally
+## Local development
 
-1. Install Node.js 20.6 or newer.
-2. Keep the private `.env.local` file in this folder with the pooled `DATABASE_URL`.
+1. Use Node.js 20.6 or newer.
+2. Keep the private `.env.local` file in this folder with the pooled `DATABASE_URL` and direct `DATABASE_URL_UNPOOLED`.
 3. Run `npm install`.
-4. Run `npm run db:migrate` once to create the app's table in Neon.
+4. Run `npm run db:migrate` once for the Neon database/branch you want to use.
 5. Run `npm start` and open <http://127.0.0.1:3000>.
 
-The server binds only to `127.0.0.1`; it is intended for private local use, not public hosting. Each browser uses an unguessable device token, so data is available to that browser and its local storage. Do not expose this API publicly without adding user authentication.
+The migration has already been applied to the Neon database configured in the local `.env.local`.
 
-`.env.local` is private and ignored by Git. Only the portfolio's pooled `DATABASE_URL` is needed; its unrelated credentials are not used by this app.
+## Deploy from GitHub to Vercel
+
+1. Import `KeithTesh/plans` as a new Vercel project. Keep the repository root as the project root and use the **Other** framework preset; no build command or output directory is required.
+2. In Vercel Project Settings → Environment Variables, add `DATABASE_URL` for Production and Preview. Use the pooled connection string for the same Neon project/branch. Keep it server-only; do not prefix it with `NEXT_PUBLIC_`.
+3. Deploy. Vercel serves `index.html` and runs `api/state.mjs` as a Node.js Function. Pushing later commits to the connected GitHub branch triggers deployments.
+
+For a different Neon branch or project, run `npm run db:migrate` locally against that target before deploying. Do not run schema migrations as part of the Vercel build.
+
+`.env.local` is ignored by Git. The app uses the pooled `DATABASE_URL`; migrations use the direct `DATABASE_URL_UNPOOLED`. The Portfolio's other credentials are not copied.
+
+## Data and access
+
+Each browser gets a random device token stored in its local storage. Plans sync to Neon for that browser, but there is no sign-in or cross-device recovery; clearing browser storage loses access to that device's saved plan. The API requires the token to read or update that browser's data. Add user authentication before sharing access to one plan across devices or users.

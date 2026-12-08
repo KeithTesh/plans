@@ -1,8 +1,8 @@
 import { neon } from "@neondatabase/serverless";
 
-const databaseUrl = process.env.DATABASE_URL;
+const databaseUrl = process.env.DATABASE_URL_UNPOOLED;
 if (!databaseUrl) {
-  throw new Error("DATABASE_URL is missing. Add it to .env.local before running the migration.");
+  throw new Error("DATABASE_URL_UNPOOLED is missing. Add the direct Neon URL to .env.local before migrating.");
 }
 
 const sql = neon(databaseUrl);
