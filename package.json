@@ -1,0 +1,13 @@
+{
+  "name": "my-money-plan",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "db:migrate": "node --env-file=.env.local db/migrate.mjs",
+    "start": "node --env-file=.env.local server.mjs"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2"
+  }
+}
