@@ -11,6 +11,7 @@ A responsive, offline-first personal budget planner for KSh. The complete app UI
 - Unassigned cash is derived from the current ledger balance less planned costs and savings, so new expenses and deposits update it immediately.
 - Plans have an effective month. Editing a closed month creates or updates that month's plan without changing later versions.
 - Quick add supports backdating, one-line entries such as `lunch 280`, editable transactions, and Undo after deletes.
+- Income entries can optionally set a start and end date for their spending window. While viewing that window, the daily allowance uses its end date, and the Today view estimates savings from the logged spending pace.
 - Past periods remain viewable offline. Daily snapshots, before-sync change records, JSON import/export, restore, and a private recovery key support recovery.
 - Neon writes use an `updated_at` revision check. A stale write returns a conflict rather than overwriting another device's changes.
 
@@ -53,7 +54,7 @@ Changes save locally first and sync when connected. Conflicts preserve both copi
 ## Manual acceptance checklist
 
 - **Stage 1 — safety:** Load an existing v1/v2 local fixture; check every original value appears in the preserved snapshot and migrated ledger. Test malformed import, sync conflict, delete → Undo, export, and restore → restore the “Before restore” snapshot.
-- **Stage 2 — ledger:** Add `lunch 280`, unexpected income, and savings. Confirm each updates Today, Month, cash balance, and Goals once; edit and delete an entry.
+- **Stage 2 — ledger:** Add `lunch 280`, unexpected income with a spending window, and savings. Confirm the window changes the daily allowance horizon and shows an estimate as expenses are logged; confirm each entry updates Today, Month, cash balance, and Goals once; edit and delete an entry.
 - **Stage 3 — time travel:** Backdate an entry into a closed month and verify totals. Change that month's plan and confirm adjacent months remain unchanged. Browse a past date while offline.
 - **Stage 4 — setup and rhythm:** Complete, pause, and resume the three setup steps; confirm completion returns to Today. Log payday and check received/unassigned amounts, month-end summary, and rollover.
 - **Stage 5 — Kenya and polish:** Paste both an outgoing and incoming M-Pesa message; verify the prefill and category/date before saving. Check tab arrow-key navigation, visible focus, and 44px controls at narrow mobile and wide desktop sizes.

@@ -329,6 +329,14 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     <label class="form-label">Amount or quick entry<input id="entryAmount" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 280 or lunch 280" aria-describedby="entryError" required></label>
     <div id="categoryArea"><span class="label">Category</span><div class="chips" id="categoryChips"></div></div>
     <label class="form-label">Date<input id="entryDate" type="date" required></label>
+    <div id="incomeSpendArea" class="card-title" hidden>
+      <span class="label">How long should this income last?</span>
+      <p class="note">Set a date range to pace this money and estimate what may be left to save. Leave both blank to use the normal monthly guide.</p>
+      <div class="form">
+        <label class="form-label">Spend from<input id="incomeSpendStart" type="date" aria-label="Income spending period start"></label>
+        <label class="form-label">Spend through<input id="incomeSpendEnd" type="date" aria-label="Income spending period end"></label>
+      </div>
+    </div>
     <label class="form-label" id="goalArea" hidden>Saving goal<select id="entryGoal"></select></label>
     <label class="form-label">Note (optional)<input id="entryNote" type="text" maxlength="120" placeholder="Short description"></label>
     <label class="form-label" id="paydayArea" hidden><span><input id="entryPayday" type="checkbox"> This is monthly pay</span></label>
@@ -429,6 +437,8 @@ function normalize(raw){
     const ledgerIds=new Set();
     for(const entry of result.ledger){
       if(!entry||typeof entry!=='object'||!entry.id||ledgerIds.has(String(entry.id))||!['expense','income','saving'].includes(entry.type)||!validMoney(entry.amount,false)||!validDate(entry.date)||typeof entry.category!=='string')throw new Error('A transaction in this planner data is invalid or duplicated. The original copy has not been changed.');
+      const hasSpendWindow=entry.spendStart!==undefined||entry.spendEnd!==undefined;
+      if(hasSpendWindow&&(entry.type!=='income'||!validDate(entry.spendStart)||!validDate(entry.spendEnd)||entry.spendStart<entry.date||entry.spendEnd<entry.spendStart))throw new Error('An income spending period in this planner data is invalid. The original copy has not been changed.');
       ledgerIds.add(String(entry.id));
     }
     const planMonths=new Set(),planIds=new Set();
@@ -717,12 +727,28 @@ function rolloverAmount(month){
   const base=received||plan.monthlyPay;
   return Math.max(0,base-expensesByMonth(previous)-savingsByMonth(previous));
 }
-function safeToSpend(date,spentOnDate){
+function incomeSpendWindowAt(date){
+  return state.ledger.filter(item=>item.type==='income'&&item.date<=date&&item.spendStart&&item.spendEnd&&item.spendStart<=date&&item.spendEnd>=date)
+    .sort((a,b)=>a.spendStart.localeCompare(b.spendStart)||a.date.localeCompare(b.date)).pop()||null;
+}
+function spendWindowEstimate(date,window,balance){
+  const elapsed=Math.max(1,Math.floor((Date.parse(date+'T12:00:00')-Date.parse(window.spendStart+'T12:00:00'))/86400000)+1);
+  const daysLeft=Math.max(1,Math.floor((Date.parse(window.spendEnd+'T12:00:00')-Date.parse(date+'T12:00:00'))/86400000)+1);
+  const transactions=state.ledger.filter(item=>item.date>=window.spendStart&&item.date<=date);
+  const expenses=amountByType(transactions,'expense');
+  const saved=amountByType(transactions,'saving');
+  if(!expenses)return {amount:null,shortfall:0,elapsed,saved};
+  const average=expenses/elapsed;
+  const projectedCash=balance-average*Math.max(0,daysLeft-1);
+  return {amount:projectedCash>=0?Math.round(projectedCash+saved):null,shortfall:Math.max(0,Math.round(-projectedCash)),elapsed,saved};
+}
+function safeToSpend(date,spentOnDate,spendEnd){
   const month=date.slice(0,7);
   const balance=balanceAt(date);
-  const days=Math.max(1,Math.floor((Date.parse(lastDay(month)+'T12:00:00')-Date.parse(date+'T12:00:00'))/86400000)+1);
+  const end=spendEnd||lastDay(month);
+  const days=Math.max(1,Math.floor((Date.parse(end+'T12:00:00')-Date.parse(date+'T12:00:00'))/86400000)+1);
   const allowance=Math.round((balance+spentOnDate)/days);
-  return {allowance,left:allowance-spentOnDate,days};
+  return {allowance,left:allowance-spentOnDate,days,end};
 }
 function runwayEstimate(date,balance){
   const expenses=state.ledger.filter(item=>item.type==='expense'&&item.date<=date);
@@ -746,7 +772,8 @@ function entryTitle(type){return type==='income'?'Add income':type==='saving'?'A
 function typeSign(item){return item.type==='income'?'+':'−'}
 function txMarkup(item,showDate){
   const category=txText(item),date=showDate?dateLabel(item.date,{weekday:'short',day:'numeric',month:'short',year:'numeric'}):'';
-  const note=[date,item.note,item.importedMonthTotal?'Estimated date; imported category total':''].filter(Boolean).join(' · ');
+  const spendWindow=item.spendStart&&item.spendEnd?'Spend window: '+dateLabel(item.spendStart,{day:'numeric',month:'short',year:'numeric'})+'–'+dateLabel(item.spendEnd,{day:'numeric',month:'short',year:'numeric'}):'';
+  const note=[date,item.note,spendWindow,item.importedMonthTotal?'Estimated date; imported category total':''].filter(Boolean).join(' · ');
   const typeLabel=item.type==='income'?'income':item.type==='saving'?'saving':'expense';
   return `<article class="transaction"><div class="transaction-main"><span class="transaction-chip ${typeLabel}">${esc(category)}</span>${note?`<span class="transaction-note">${esc(note)}</span>`:''}</div><strong class="transaction-amount ${typeLabel}">${typeSign(item)}${fmt(item.amount)}</strong><div class="transaction-actions"><button class="icon-action" type="button" data-edit-tx="${esc(item.id)}" aria-label="Edit ${esc(category)} ${typeLabel}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg></button><button class="icon-action delete" type="button" data-delete-tx="${esc(item.id)}" aria-label="Delete ${esc(category)} ${typeLabel}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg></button></div></article>`;
 }
@@ -778,7 +805,9 @@ function renderToday(){
   const balance=balanceAt(date),runway=runwayEstimate(date,balance);
   const items=state.ledger.filter(item=>item.date>=current.start&&item.date<=current.end).sort((a,b)=>b.date.localeCompare(a.date));
   const todayExpenses=amountByType(items.filter(item=>item.date===date),'expense');
-  const dailyGuide=safeToSpend(date,todayExpenses);
+  const spendWindow=incomeSpendWindowAt(date);
+  const spendEstimate=spendWindow?spendWindowEstimate(date,spendWindow,balance):null;
+  const dailyGuide=safeToSpend(date,todayExpenses,spendWindow&&spendWindow.spendEnd);
   const safeHeading=ui.mode==='month'?'Month-end daily allowance':date===today()?'Daily spending guide':'Daily spending guide · '+dateLabel(date,{day:'numeric',month:'short'});
   const received=incomeReceivedThrough(month,date);
   const plannedCosts=plan?plan.categories.reduce((sum,item)=>sum+amount(item.budget),0):0;
@@ -791,6 +820,10 @@ function renderToday(){
   const unassigned=hasPlan?unassignedCashAt(date):null;
   const periodName=date===today()?'today':dateLabel(date,{day:'numeric',month:'short'});
   const dailyStatus=dailyGuide.left<0?fmt(-dailyGuide.left)+' over '+(date===today()?"today's":'the')+' allowance':dailyGuide.left===0?'Daily allowance used':fmt(dailyGuide.left)+' left of '+(date===today()?"today's":'the')+' allowance';
+  const spendEstimateText=!spendWindow?'':spendEstimate.amount!==null
+    ?'Estimated savings by '+dateLabel(spendWindow.spendEnd,{day:'numeric',month:'short',year:'numeric'})+': '+fmt(spendEstimate.amount)+' at this spending pace (based on '+spendEstimate.elapsed+' elapsed '+(spendEstimate.elapsed===1?'day':'days')+').'
+    :spendEstimate.shortfall>0?'At this pace, spending may exceed available cash by '+fmt(spendEstimate.shortfall)+' by '+dateLabel(spendWindow.spendEnd,{day:'numeric',month:'short',year:'numeric'})+'.'
+    :'Log spending to estimate possible savings by '+dateLabel(spendWindow.spendEnd,{day:'numeric',month:'short',year:'numeric'})+'.';
   const dailyNote=runway.days===null
     ?`Not enough data yet · ${runway.spendingDays} days with spending in the last 30 days (need 5)`
     :`${fmt(runway.average)} average daily spend · based on ${runway.elapsed} elapsed days (${runway.spendingDays} days with spending)`;
@@ -805,7 +838,7 @@ function renderToday(){
   $('todayView').innerHTML=
    `${!state.settings.onboarding.complete&&!state.settings.onboarding.dismissed?`<div class="card wide"><div class="card-head"><div class="card-title"><span class="eyebrow">A gentle start</span><h2>Give every shilling a job</h2><p class="note">Three short steps set up a useful plan. You can skip or come back any time.</p></div><button class="btn ghost" type="button" data-resume-setup>Continue setup</button></div></div>`:!state.settings.onboarding.complete?`<div class="card wide"><div class="card-head"><div class="card-title"><span class="eyebrow">Setup is ready when you are</span><h2>Want to finish your money plan?</h2><p class="note">Your transactions are safe. Resume the three-step setup whenever you like.</p></div><button class="btn ghost" type="button" data-resume-setup>Resume setup</button></div></div>`:''}
     ${ui.mode==='month'?`<div class="past-banner"><span>Month view selected · safe-to-spend is estimated for ${dateLabel(date,{day:'numeric',month:'short'})}, the month end.</span></div>`:''}
-    <div class="card wide"><div class="card-head"><div class="card-title"><span class="eyebrow">${ui.mode==='month'?'Month-end cash position':date===today()?'Today / cash position':'Past-day cash position'}</span><h2>${esc(safeHeading)}</h2><p class="note">Daily allowance uses cash at the end of ${date===today()?'today':`that day (${esc(periodName)})`} plus spending logged that day, divided by the days left in the month including that date.</p></div><div class="runway"><strong class="daily-safe ${dailyGuide.left<0?'over':'within'}">${esc(dailyStatus)}</strong><span>${fmt(dailyGuide.allowance)} daily allowance · ${dailyGuide.days} days remaining in the month</span></div></div>
+    <div class="card wide"><div class="card-head"><div class="card-title"><span class="eyebrow">${ui.mode==='month'?'Month-end cash position':date===today()?'Today / cash position':'Past-day cash position'}</span><h2>${esc(safeHeading)}</h2><p class="note">Daily allowance uses cash at the end of ${date===today()?'today':`that day (${esc(periodName)})`} plus spending logged that day, divided by the days left in ${spendWindow?'this income spending window':'the month'} including that date.</p></div><div class="runway"><strong class="daily-safe ${dailyGuide.left<0?'over':'within'}">${esc(dailyStatus)}</strong><span>${fmt(dailyGuide.allowance)} daily allowance · ${dailyGuide.days} days left ${spendWindow?'in this spending window':'in the month'}</span>${spendWindow?`<span>Income window: ${dateLabel(spendWindow.spendStart,{day:'numeric',month:'short',year:'numeric'})}–${dateLabel(spendWindow.spendEnd,{day:'numeric',month:'short',year:'numeric'})}</span><span>${esc(spendEstimateText)}</span>`:''}</div></div>
       <div class="stats today-stats"><div class="stat"><span class="label">Cash available</span><b class="num">${fmt(balance)}</b><span class="note">At end of ${esc(periodName)}</span></div><div class="stat"><span class="label">Spent ${ui.mode==='month'?'on '+dateLabel(date,{day:'numeric',month:'short'}):periodName}</span><b class="num">${fmt(todayExpenses)}</b><span class="note">${ui.mode==='month'?'Selected date in this month':'Ledger total for selected date'}</span></div><div class="stat"><span class="label">Received this month</span><b class="num">${fmt(received)}</b><span class="note">Income logged by this date</span></div><div class="stat"><span class="label">Saved this month</span><b class="num">${fmt(savedThisMonth)}</b><span class="note">Savings deposits by this date</span></div>${hasSpendingPlan?`<div class="stat ${plannedSpendingLeft<0?'bad':'good'}"><span class="label">Planned spending left</span><b class="num">${plannedSpendingLeft<0?fmt(-plannedSpendingLeft)+' over':fmt(plannedSpendingLeft)}</b><span class="note">${fmt(plannedCosts)} planned · ${fmt(expensesThisMonth)} spent this month</span></div>`:`<div class="stat plan-prompt"><span class="label">${hasPlan?'Add monthly costs':'No plan set up yet'}</span><p class="note">${hasPlan?'Set planned costs to see your monthly budget remaining.':'Set up a plan to see your daily and monthly budget.'}</p><button class="btn ghost" type="button" data-open-setup>Set up your plan</button></div>`}<div class="stat"><span class="label">Estimated runway</span><b class="num">${runway.days===null?'Not enough data yet':runway.days+' days'}</b><span class="note">${esc(dailyNote)}</span></div></div>
       ${unassigned!==null?`<p class="${unassigned<0?'warnbox':'flow-note'}">${unassigned<0?'Planned costs and savings are '+fmt(-unassigned)+' above your current cash balance.':fmt(unassigned)+' unassigned cash after planned costs and savings.'} ${unassigned>0?`<button class="text-button" type="button" data-allocate-savings>Put some toward a goal</button>`:''}</p>`:''}
       <div class="quick-actions"><button class="btn" type="button" data-quick="expense">＋ Add expense</button><button class="btn ghost" type="button" data-quick="income">＋ Add income</button></div>
@@ -912,6 +945,8 @@ function openEntry(type='expense',item=null,payday=false){
   $('entryAmount').value=item?String(item.amount):'';
   const defaultEntryDate=selection().mode==='month'&&selection().month===monthNow()?today():selection().date;
   $('entryDate').value=item?item.date:defaultEntryDate;
+  $('incomeSpendStart').value=item?item.spendStart||'':'';
+  $('incomeSpendEnd').value=item?item.spendEnd||'':'';
   $('entryNote').value=item?item.note||'':'';
   $('entryPayday').checked=item?item.subtype==='payday':Boolean(payday);
   $('entryError').textContent='';
@@ -933,6 +968,7 @@ function renderEntryControls(item=null){
   const plan=planFor(selection().month),list=entryType==='income'?['Monthly pay','Unexpected income','Refund','Side work','Gift','Opening balance','Other income']:(plan?plan.categories.map(category=>category.name):['Food','Transport','Other']);
   if(entryType==='expense'&&!list.includes(selectedCategory))selectedCategory=list.find(name=>name===state.settings.lastCategory)||list[0]||'Other';
   if(entryType==='income'&&!list.includes(selectedCategory))selectedCategory='Unexpected income';
+  $('incomeSpendArea').hidden=entryType!=='income'||selectedCategory==='Opening balance';
   $('categoryChips').innerHTML=list.map(name=>`<button class="chip" type="button" data-category="${esc(name)}" aria-pressed="${selectedCategory===name}">${esc(name)}</button>`).join('');
   const currentGoal=item&&item.goalId||state.goals[0]?.id||'';
   $('entryGoal').innerHTML=state.goals.length?state.goals.map(goal=>`<option value="${esc(goal.id)}" ${currentGoal===goal.id?'selected':''}>${esc(goal.name)}</option>`).join(''):'<option value="">Add a goal first</option>';
@@ -978,9 +1014,14 @@ function saveEntry(event){
   if(entryType==='saving'&&!$('entryGoal').value){$('entryError').textContent='Add a savings goal before logging a deposit.';return}
   const note=$('entryNote').value.trim()||parsed.note;
   const category=entryType==='expense'?(selectedCategory||suggestCategory(note)||'Other'):entryType==='income'?(selectedCategory||'Unexpected income'):(state.goals.find(goal=>goal.id===$('entryGoal').value)?.name||'Savings');
+  const spendStart=entryType==='income'&&category!=='Opening balance'?$('incomeSpendStart').value:'';
+  const spendEnd=entryType==='income'&&category!=='Opening balance'?$('incomeSpendEnd').value:'';
+  if(Boolean(spendStart)!==Boolean(spendEnd)){$('entryError').textContent='Choose both dates for this income spending period, or leave both blank.';$('incomeSpendStart').focus();return}
+  if(spendStart&&(!validDate(spendStart)||!validDate(spendEnd)||spendStart<date||spendEnd<spendStart)){$('entryError').textContent='The spend period must start on or after the income date and end on or after its start.';$('incomeSpendStart').focus();return}
   const payday=entryType==='income'&&$('entryPayday').checked;
   const entry={id:editingId||uid(),type:entryType,amount:parsed.amount,date,category,note:note.slice(0,120)};
   if(entryType==='saving')entry.goalId=$('entryGoal').value;
+  if(spendStart&&spendEnd){entry.spendStart=spendStart;entry.spendEnd=spendEnd}
   if(payday)entry.subtype='payday';
   else if(entryType==='income'&&category==='Opening balance')entry.subtype='opening';
   if(entryType==='expense'){
@@ -991,9 +1032,7 @@ function saveEntry(event){
   if(prior){
     const index=state.ledger.indexOf(prior);
     state.ledger[index]={...prior,...entry};
-    if(!Object.prototype.hasOwnProperty.call(entry,'categoryId'))delete state.ledger[index].categoryId;
-    if(!Object.prototype.hasOwnProperty.call(entry,'goalId'))delete state.ledger[index].goalId;
-    if(!Object.prototype.hasOwnProperty.call(entry,'subtype'))delete state.ledger[index].subtype;
+    for(const key of ['categoryId','goalId','subtype','spendStart','spendEnd'])if(!Object.prototype.hasOwnProperty.call(entry,key))delete state.ledger[index][key];
   }else state.ledger.push(entry);
   if(entryType==='expense'){state.settings.lastCategory=category;state.settings.noSpendDates=state.settings.noSpendDates.filter(value=>value!==date)}
   if(prior)markEdited(prior.date.slice(0,7));
