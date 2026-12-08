@@ -25,3 +25,9 @@ For a different Neon branch or project, run `npm run db:migrate` locally against
 ## Data and access
 
 Each browser gets a random device token stored in its local storage. Plans sync to Neon for that browser, but there is no sign-in or cross-device recovery; clearing browser storage loses access to that device's saved plan. The API requires the token to read or update that browser's data. Add user authentication before sharing access to one plan across devices or users.
+
+## Cash flow and cache
+
+Cash Now tracks opening cash, expenses, and unexpected income separately for the selected date range. It summarizes daily cash flow, remaining balance, a safe daily budget, and estimated runway based on average spending so far. The daily view is limited to 92 dates at a time for readability.
+
+Setup's **Clear local cache** action first syncs the latest plan to Neon, then removes only the cached plan from that browser. The device token and Neon copy remain, so the page can restore the plan on its next load.
